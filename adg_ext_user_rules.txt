@@ -1,3 +1,1241 @@
+! กฎบล็อกโฆษณารวม / AdGuard User Rules (ฉบับตรวจในเบราว์เซอร์จริงครบทุกเว็บแล้ว)
+! อัปเดตล่าสุด: 2026-12-16 (ยืนยันปลายทาง, DOM, และ Network ในเบราว์เซอร์จริงทุกเว็บที่เข้าถึงได้)
+! หมายเหตุ: สำหรับ AdGuard Browser Extension บน Chrome/Edge (MV3) ต้องเปิดสิทธิ์ User Scripts / Developer Mode เพื่อให้กฎ #%#//scriptlet(...) ทำงาน
+! i-LOADZONE: ซ่อนเฉพาะ .ilz-ads-popup__frame; อย่าซ่อน .ilz-ads-popup ทั้งหมด เพราะมีปุ่มดาวน์โหลดจริง
+! rongyok.com: ห้ามซ่อน .content-banner / .promotional-content / .marketing-widget เพราะเป็นตัวล่อตรวจจับ AdBlock (#client-environment-warning)
+! 24playerhd.com: ห้ามซ่อน .afs_ads เพราะเป็นตัวล่อตรวจจับ AdBlock
+!
+! สรุปสถานะโดเมน (ตรวจเบราว์เซอร์จริง 2026-12-16):
+!   [เปลี่ยนโดเมนแล้ว - อัปเดตกฎแล้ว]
+!   037-hdd.com          -> www.037-hddmovies.com (เพิ่มคลาส .c037-* และ /wp-content/uploads/c037m/)
+!   123-hda/123-hdc      -> www.123-hdr.com + main.24playerhd.com (เพิ่มกฎบล็อก #ad-overlay บน 24playerhd)
+!   25-hd.com            -> 25-hdd.com (รวมสองชุดกฎที่ซ้ำกัน + เพิ่ม .baner-left/.terminate-banner)
+!   9nung.com            -> 9.9nung.com (เพิ่ม .adsnon-first-paint และโดเมนลิงก์ย่อใหม่)
+!   cartoon-th/zen-manga -> www.zen-manga.net (เพิ่ม a[data-bcl-url] จับลิงก์ Base64 หน้าตอน)
+!   dunung24.com         -> dunung24.vip (เพิ่มกฎลิงก์ย่อ cutt.ly/bit.ly และกล่อง Elementor)
+!   go-manga.com         -> www.go-mangax.com (เพิ่ม .sticky-bottom*-inside และลิงก์ย่อใหม่)
+!   hubserieshds.com     -> hubserieshda.com (เพิ่ม #banner, #bt-ads-mini2, #ads-rot)
+!   mangaisekaithai.com  -> www.mangaisekaithai.net (ยืนยัน .ad ไม่ซ่อนรูปมังงะ)
+!   movie911hd.com       -> movie911hd.co (กลับมาออนไลน์! กฎเดิมยังตรง + เพิ่ม side-banner/ads_fix_footer/sv1 pre-roll)
+!   slow-manga.com/.net  -> www.slowmanga.net (กฎเดิมยังตรงบนหน้าเรื่อง/ตอน + เพิ่ม cutt.ly และลิงก์สล็อต footer)
+!   speed-manga.net      -> speed-manga.com (เพิ่ม a[data-bcl-url] จับลิงก์ Base64 หน้าตอน)
+!   applejr.net/.xyz     -> กลับมาออนไลน์ (เพิ่มโดเมนบล็อก fake reCAPTCHA interstitial และ native ads ใหม่)
+!
+!   [ติด Cloudflare / ไม่สามารถตรวจ DOM ในเบราว์เซอร์ได้ - คงกฎเดิมไว้]
+!   i-loadzone.com, blog.i-loadzone.com (Cloudflare Challenge), nanoplayer.zip (Cloudflare 403)
+!   javwow.com, onlysubthai.com (เว็บเนื้อหาผู้ใหญ่ - นโยบายเบราว์เซอร์ไม่อนุญาตให้เข้าเปิด คงกฎเดิมไว้)
+!
+!   [ปิดตัว / จอดขาย / เปลี่ยนระบบ - ย้ายไปหมวดสำรอง]
+!   v8-hdmovie.com, v8hd-movies.com (DNS ไม่พบ; v8hd-movie.club เป็นเครือ fmovie คนละเว็บ ไม่มีแบนเนอร์)
+!   reapertrans.com (หมดเวลาเชื่อมต่อ / www จอดขาย)
+!   reborntrans.com -> dongmanga.com (ระบบ Discuz! X5.0 ใหม่ ไม่มีโฆษณา)
+!   stream1689.com (HTTP 410 Gone)
+!   xn--12cl7cd0bo9gf0s.com (DNS ไม่พบ)
+!   zmdb.net (redirect ไป wenxin.baidu.com)
+!   player.marimo.me (กำลังปรับปรุง "under renovation" - คงกฎสำรองไว้)
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: กฎส่วนกลาง (มีผลทุกเว็บไซต์)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||image.cdend.com^
+||debet.win^
+||regem.bet^
+||cutt.ly/UFANICE
+||aff5.mammoth88.cc^
+||ambmax.pro^
+||superslot.asia^
+||googles.video^
+||ads-me.xyz^
+||decafeligiblyhad.com^$document
+||adsok.co^
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+##a:has(img[src*="UFANICE"])
+#?#a:has(.absolute.top-2.left-2 > span:contains(/^AD$/))
+
+! หมวด: ป็อปอัป
+||ibit.ly^$popup,third-party
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+##a[href*="cutt.ly/UFANICE"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: 037-hddmovies.com (โดเมนปัจจุบัน), 037hdd.com, 037-hdd.com (เดิม)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||037-hdd.com/ads/
+||037-hddmovies.com/ads/
+||037-hddmovies.com/wp-content/uploads/c037m/$image
+||cutt.ly^$domain=037-hddmovies.com
+||t.ly^$domain=037-hddmovies.com
+||c301.cc^$domain=037-hddmovies.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+037-hdd.com,037hdd.com,037-hddmovies.com###ads-single, #ads-popup, #ads-bottom-player, #ads-sidebar-single-top, #ads-sidebar-single-bottom, #ads-index, #ads-bottom, #ads-sidebar, #ads_fox_bottom, #ads_fix_footer, #banner-left, .adsok
+037-hddmovies.com##.c037-placement
+037-hddmovies.com##section.c037-panel
+037-hddmovies.com##.c037-panel-item
+037-hddmovies.com##[data-c037-panel]
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+037-hddmovies.com##a[href*="cutt.ly/"]
+037-hddmovies.com##a[href*="t.ly/"]
+037-hddmovies.com##a[href*="c301.cc/"]
+037-hddmovies.com##a[href*="citly.me/"]
+037-hddmovies.com##a[href*="tinyurl.com/"]
+037-hddmovies.com##a[href*="888paruay.com"]
+037-hddmovies.com##a[href*="huaylike7.com"]
+037-hddmovies.com##a[href*="df-play.com"]
+037-hddmovies.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+037-hddmovies.com##a[href*="honghao45.cc"]
+037-hddmovies.com##a[href*="ufazabaff.net"]
+037-hddmovies.com##a[href*="sexygame992.net"]
+037-hddmovies.com##a[href*="redkong89.cc"]
+037-hddmovies.com##a[href*="london45.cc"]
+037-hddmovies.com##a[href*="ufafox88.dev"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: 123-hdr.com (โดเมนปัจจุบัน), 123-hda.com, 123-hdc.com (เดิม) + ตัวเล่น 24playerhd.com
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||123-hda.com/wp-content/uploads/*/728x*.gif$image
+||123-hdc.com/wp-content/uploads/*/728x*.gif$image
+||123-hdr.com/wp-content/uploads/*/728x*.gif$image
+||ibit.ly^$domain=123-hda.com|123-hdc.com|123-hdr.com
+||cutt.ly^$domain=123-hdr.com
+||24playerhd.com/ads.php^
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+123-hdr.com##a:has(> img[alt^="banner"])
+123-hdr.com##a:has(> img[src*="728x"])
+24playerhd.com###ad-overlay
+24playerhd.com##.custom-ad-box
+24playerhd.com##a.custom-ad-link
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+123-hda.com,123-hdc.com,123-hdr.com##p:has(> a[href^="https://ibit.ly/"] > img)
+123-hda.com,123-hdc.com,123-hdr.com##a[href^="https://ibit.ly/"]
+123-hdr.com##a[href^="https://cutt.ly/"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+123-hda.com,123-hdc.com,123-hdr.com,24playerhd.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: 25-hdd.com (โดเมนปัจจุบัน), 25-hd.com (redirect มา 25-hdd.com)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+25-hd.com,25-hdd.com##.banner-float
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=25-hd.com|25-hdd.com
+||t.ly^$domain=25-hd.com|25-hdd.com
+||cutt.ly^$domain=25-hd.com|25-hdd.com
+||abm96.com^$domain=25-hd.com|25-hdd.com
+||kamo99.com^$domain=25-hd.com|25-hdd.com
+||ruayy.com^$domain=25-hd.com|25-hdd.com
+||miracle55.net^$domain=25-hd.com|25-hdd.com
+||888paruay.com^$domain=25-hd.com|25-hdd.com
+||xn--365-1kl1e3c8a5a9q.fan^$domain=25-hd.com|25-hdd.com
+! ไม่ให้โหลดภาพแบนเนอร์ .gif (โปสเตอร์หนังเป็น .jpg จึงไม่โดนบล็อก)
+||25-hd.com/wp-content/uploads/*.gif$image
+||25-hdd.com/wp-content/uploads/*.gif$image
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+25-hd.com,25-hdd.com##.main-banner
+25-hd.com,25-hdd.com##div.banner
+25-hd.com,25-hdd.com##div[class*="banner-f"]
+25-hd.com,25-hdd.com##.sidebar-banner-left
+25-hd.com,25-hdd.com##.sidebar-banner-right
+25-hd.com,25-hdd.com##.banner-content-center
+25-hd.com,25-hdd.com##.player-promo-box
+25-hd.com,25-hdd.com##.baner-left
+25-hd.com,25-hdd.com##.baner-center
+25-hd.com,25-hdd.com##.banner-right
+25-hd.com,25-hdd.com##.terminate-banner
+25-hd.com,25-hdd.com###primary > div.container-index > div.idx-st-content:first-child > div.content-category.article:first-child
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+25-hd.com,25-hdd.com##a[href*="ibit.ly"]
+25-hd.com,25-hdd.com##a[href*="t.ly/"]
+25-hd.com,25-hdd.com##a[href*="cutt.ly/"]
+25-hd.com,25-hdd.com##a[href*="abm96.com"]
+25-hd.com,25-hdd.com##a[href*="kamo99.com"]
+25-hd.com,25-hdd.com##a[href*="regem.bet"]
+25-hd.com,25-hdd.com##a[href*="ruayy.com"]
+25-hd.com,25-hdd.com##a[href*="miracle55.net"]
+25-hd.com,25-hdd.com##a[href*="888paruay.com"]
+25-hd.com,25-hdd.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+25-hd.com,25-hdd.com##a[href*="register?"]
+25-hd.com,25-hdd.com##a[href*="aff5.mammoth88.cc/"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+25-hd.com,25-hdd.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: 9nung.com (ปัจจุบัน redirect ไป 9.9nung.com — กฎครอบคลุม subdomain อยู่แล้ว)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||9nung.com/wp-json/ads-non/$xhr,domain=9nung.com
+||cutt.ly^$domain=9nung.com
+||t.ly^$domain=9nung.com
+||cutt.cloud^$domain=9nung.com
+||dub.sh^$domain=9nung.com
+||rdr.onl^$domain=9nung.com
+||sxsx.world^$domain=9nung.com
+||heys.to^$domain=9nung.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+9nung.com##aside.adsnon-zone
+9nung.com##aside[aria-label="advertisement"]
+9nung.com##.adsnon-first-paint
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+9nung.com##a[href*="cutt.ly/"]
+9nung.com##a[href*="t.ly/"]
+9nung.com##a[href*="cutt.cloud/"]
+9nung.com##a[href*="dub.sh/"]
+9nung.com##a[href*="rdr.onl/"]
+9nung.com##a[href*="sxsx.world/"]
+9nung.com##a[href*="heys.to/"]
+9nung.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+9nung.com##a[href*="miracle55-th.com"]
+9nung.com##a[href*="888paruay.com"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: abysscdn.com (หน้า root redirect ไป abyss.to)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+abysscdn.com###overlay
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: anime-masterx.com
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=anime-masterx.com
+||cutt.ly^$domain=anime-masterx.com
+||t.ly^$domain=anime-masterx.com
+||heys.to^$domain=anime-masterx.com
+||anime-masterx.com/upload/*.gif$image
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+anime-masterx.com##.banner-close
+anime-masterx.com##div[id="slider-b"]
+anime-masterx.com##.img-responsive2
+anime-masterx.com##a:has(.img-responsive2)
+anime-masterx.com##p.center_lnwphp
+anime-masterx.com##.col-md-12 > center > p
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+anime-masterx.com##a[href*="ibit.ly"]
+anime-masterx.com##a[href*="cutt.ly"]
+anime-masterx.com##a[href*="t.ly/"]
+anime-masterx.com##a[href*="heys.to/"]
+anime-masterx.com##a[href*="ufabet"]
+anime-masterx.com##a[href*="sexygame"]
+anime-masterx.com##a[href*="pgk44"]
+anime-masterx.com##a[href*="goldenbrownbakery.com"]
+anime-masterx.com##a[href*="lottovipgo.com"]
+anime-masterx.com##a[href*="funky99.biz"]
+anime-masterx.com##a[href*="engfootball.com"]
+anime-masterx.com##a[href*="betflik-4u8.com"]
+anime-masterx.com##a[href*="multeeshop.com"]
+anime-masterx.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+anime-masterx.com##a[href*="888paruay.com"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: animeruka.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+animeruka.com###box-footer-fix
+animeruka.com###box-side-l
+animeruka.com###box-side-r
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||animeruka.com/ads/$image,domain=animeruka.com
+||manage.player24k.com^$domain=animeruka.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+animeruka.com###animerukaads1
+animeruka.com###animerukaads2
+animeruka.com###animerukaads3
+animeruka.com###animerukaads4
+animeruka.com###animerukaads5
+animeruka.com###ad-group-a
+animeruka.com###ad-group-b
+animeruka.com###ad-group-c1
+animeruka.com###ad-group-c2
+animeruka.com##.promo728
+animeruka.com##.animeruka-banner
+animeruka.com##.animeruka-bg
+animeruka.com##.code-block:has(#ad-group-a, #ad-group-b, #ad-group-c1, #ad-group-c2, #animerukaads1, #animerukaads2, #animerukaads3, #animerukaads4, #animerukaads5, a[href*="ibit.ly"], a[href*="cutt.ly"], a[href*="t.ly/"])
+animeruka.com##.module_home_x:has(#animerukaads1)
+animeruka.com##center:has(#animerukaads4, #animerukaads5)
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: applejr.net, applejr.xyz (กลับมาออนไลน์แล้ว — บล็อก fake reCAPTCHA และ native ads ใหม่)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||decreasestreet.com^$domain=applejr.net|applejr.xyz
+||gpcasla.org^$domain=applejr.net|applejr.xyz
+||hiibel.com^$domain=applejr.net|applejr.xyz
+||tatem.org^$domain=applejr.net|applejr.xyz
+||disleksiaindonesia.com^$domain=applejr.net|applejr.xyz
+||cdn.show-creative1.com^$domain=applejr.net|applejr.xyz
+||cdn.show-sb.com^$domain=applejr.net|applejr.xyz
+||cdn.cloudpiko.com^$domain=applejr.net|applejr.xyz
+||cdn.storageimagedisplay.com^$domain=applejr.net|applejr.xyz
+||newshinyd.com^$domain=applejr.net|applejr.xyz
+||dtscdn.com^$domain=applejr.net|applejr.xyz
+||dtscout.com^$domain=applejr.net|applejr.xyz
+||dtssrv.com^$domain=applejr.net|applejr.xyz
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+applejr.net##.library-ad
+applejr.net##div[id^="container-8288883d4d7585f5df13bda124f37b0d"]
+applejr.xyz###adsterra_section
+applejr.xyz###top_ads
+applejr.xyz###middle_ads2
+applejr.xyz##div[id^="container-1a8d25c81aed7c54407186d56a589c11"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+applejr.net,applejr.xyz#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: black-manga.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+black-manga.com###sticky-bottom
+black-manga.com###sticky-bottom2
+black-manga.com###sticky-bottom3
+black-manga.com##.sticky-close
+black-manga.com##.sticky-bottom-inside
+black-manga.com##.sticky-bottom2-inside
+black-manga.com##.sticky-bottom3-inside
+black-manga.com##.mobile-float-right
+black-manga.com##.mobile-float-left
+black-manga.com##.floating_content
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||black-manga.com/wp-content/uploads/okam-poster/$image
+||cutt.ly^$domain=black-manga.com
+||urll.to^$domain=black-manga.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+black-manga.com##.center_blackmangaza
+black-manga.com##.center_blackmanga
+black-manga.com##.center_blackmangasolo
+black-manga.com##.center_blackmangafixsize
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+black-manga.com##a[href^="/link_to.php"]
+black-manga.com##a[href*="cutt.ly/"]
+black-manga.com##a[href*="urll.to/"]
+black-manga.com##a[href*="funky99.biz"]
+black-manga.com##a[href*="multeeshop.com"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: zen-manga.net (โดเมนปัจจุบัน), cartoon-th.com, zen-manga.com (เดิม)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+cartoon-th.com,zen-manga.com,zen-manga.net##.tt_bfx
+cartoon-th.com,zen-manga.com,zen-manga.net##.tt_bfxl
+cartoon-th.com,zen-manga.com,zen-manga.net##.tt_bfxr
+cartoon-th.com,zen-manga.com,zen-manga.net##.tt_bfxb
+cartoon-th.com,zen-manga.com,zen-manga.net##.close-ad
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||cutt.ly^$domain=zen-manga.net
+||heys.to^$domain=zen-manga.net
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+cartoon-th.com,zen-manga.com,zen-manga.net##.kln
+cartoon-th.com,zen-manga.com,zen-manga.net##.dessert-frame
+cartoon-th.com,zen-manga.com,zen-manga.net##div[id="f5mofwww"]
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา (รวมลิงก์ซ่อน Base64 ใน data-bcl-url บนหน้าตอน)
+cartoon-th.com,zen-manga.com,zen-manga.net##a[data-bcl-url]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="88club"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="sinbet"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="ufa"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="regem.bet"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="puntaek789"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="cutt.ly/" i]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="heys.to/"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="888paruay.com"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="luzybet.work"]
+cartoon-th.com,zen-manga.com,zen-manga.net##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: dark-manga.com
+! ============================================================
+
+! 1. ซ่อนแถบลอยด้านล่างและด้านข้างจอ (Sticky & Floating Banners)
+dark-manga.com###sticky-bottom
+dark-manga.com###sticky-bottom2
+dark-manga.com###sticky-bottom3
+dark-manga.com##.floating_content
+dark-manga.com##.sticky-close
+dark-manga.com##.sticky-bottom-inside
+dark-manga.com##.sticky-bottom2-inside
+dark-manga.com##.sticky-bottom3-inside
+dark-manga.com##.mobile-float-left
+dark-manga.com##.mobile-float-right
+
+! 2. ซ่อนกล่องแบนเนอร์โฆษณาทั้งหมดในหน้าเรื่องและหน้าอ่านตอน
+dark-manga.com##.center_darkmanga
+dark-manga.com##.center_darkmangaza
+dark-manga.com##.okam-tall
+
+! 3. กวาดล้างลิงก์โฆษณา/เว็บพนัน/ลิงก์ย่อทั้งหมดบนเว็บ
+dark-manga.com##a[href*="ibit.ly"]
+dark-manga.com##a[href*="cutt.ly/"]
+dark-manga.com##a[href*="t.ly/"]
+dark-manga.com##a[href*="tinyurl.com/"]
+dark-manga.com##a[href*="cutly.ink"]
+dark-manga.com##a[href*="befunplay"]
+dark-manga.com##a[href*="lottovip"]
+dark-manga.com##a[href*="ambking"]
+dark-manga.com##a[href*="funky99"]
+dark-manga.com##a[href*="multeeshop"]
+dark-manga.com##a[href*="888paruay"]
+dark-manga.com##a[href*="miracle55"]
+dark-manga.com##a[href*="มั่นคง88"]
+dark-manga.com##a[href*="s.gy"]
+dark-manga.com##a[href*="xn--"]
+dark-manga.com##a[href*="edhdeportes.com"]
+dark-manga.com##a[href*="phet168.com"]
+dark-manga.com##a[href*="almasarfootball.com"]
+dark-manga.com##a[href*="slow289.com"]
+
+! 4. บล็อกไฟล์ GIF และแบนเนอร์ okam-poster โฆษณาที่ฝังไว้
+||dark-manga.com/wp-content/uploads/*.gif$image,domain=dark-manga.com
+||dark-manga.com/wp-content/uploads/okam-poster/$image,domain=dark-manga.com
+||dark-manga.com/wp-content/uploads/*banner*$image,domain=dark-manga.com
+||dark-manga.com/wp-content/uploads/*728x*$image,domain=dark-manga.com
+||dark-manga.com/wp-content/uploads/2025/11/close.png$image,domain=dark-manga.com
+||cutt.ly^$domain=dark-manga.com
+
+! 5. บล็อกวิดีโอโฆษณาแบบ Outstream
+dark-manga.com##div[class*="video-ad"]
+dark-manga.com##div[id*="video-ad"]
+dark-manga.com##div[class*="outstream"]
+dark-manga.com##iframe[src*="ad"]
+dark-manga.com#%#//scriptlet('prevent-popunder')
+dark-manga.com#%#//scriptlet('prevent-fetch', 'ad')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: dunung24.vip (โดเมนปัจจุบัน), dunung24.com (redirect มา .vip)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+dunung24.com,dunung24.vip###ssip-popup
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=dunung24.com|dunung24.vip
+||t.ly^$domain=dunung24.com|dunung24.vip
+||cutt.ly^$domain=dunung24.com|dunung24.vip
+||bit.ly^$domain=dunung24.com|dunung24.vip
+||upwin.me^$domain=dunung24.com|dunung24.vip
+||the88top.com^$domain=dunung24.com|dunung24.vip
+||wy88.bet^$domain=dunung24.com|dunung24.vip
+||ck88.asia^$domain=dunung24.com|dunung24.vip
+||888paruay.com^$domain=dunung24.com|dunung24.vip
+||miracle55.net^$domain=dunung24.com|dunung24.vip
+||123playx.com^$domain=dunung24.com|dunung24.vip
+||bacara8.com^$domain=dunung24.com|dunung24.vip
+||bacara.link^$domain=dunung24.com|dunung24.vip
+||pgpro789s.com^$domain=dunung24.com|dunung24.vip
+||gx356s.win^$domain=dunung24.com|dunung24.vip
+||iupdor.com^$domain=dunung24.com|dunung24.vip
+||325-lt.net^$domain=dunung24.com|dunung24.vip
+||sxsx.life^$domain=dunung24.com|dunung24.vip
+||todstud.com^$domain=dunung24.com|dunung24.vip
+||xn--72c7cj5azb7hk.com^$domain=dunung24.com|dunung24.vip
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+dunung24.com,dunung24.vip##.jwpa-video, .jwpa-start, .jwpa-skip, .jwpa-signup, .jwpa-count
+dunung24.com,dunung24.vip##.elementor-widget-image:has(a:is([href*="ibit.ly/"],[href*="t.ly/"],[href*="cutt.ly/"],[href*="bit.ly/"],[href*="upwin.me/"],[href*="the88top.com/"],[href*="wy88.bet/"],[href*="ck88.asia/"],[href*="888paruay.com/"],[href*="miracle55.net/"],[href*="123playx.com/"],[href*="bacara8.com/"],[href*="bacara.link/"],[href*="pgpro789s.com"],[href*="gx356s.win"],[href*="iupdor.com"],[href*="325-lt.net"],[href*="sxsx.life"],[href*="todstud.com"]))
+
+! หมวด: พื้นหลังและรูปแบบการแสดงผล
+dunung24.com,dunung24.vip#$#.jwpa-box > .jwpa-frame { visibility: visible !important; }
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+dunung24.com,dunung24.vip##figure:has(a:is([href*="ibit.ly/"],[href*="t.ly/"],[href*="cutt.ly/"],[href*="bit.ly/"],[href*="upwin.me/"],[href*="the88top.com/"],[href*="wy88.bet/"],[href*="ck88.asia/"],[href*="888paruay.com/"],[href*="miracle55.net/"],[href*="123playx.com/"],[href*="bacara8.com/"],[href*="bacara.link/"],[href*="pgpro789s.com"],[href*="gx356s.win"],[href*="iupdor.com"],[href*="325-lt.net"],[href*="sxsx.life"],[href*="todstud.com"],[href*="xn--72c7cj5azb7hk.com/"],[href*="ย่อลิ้ง.com/"]))
+dunung24.com,dunung24.vip##a:is([href*="ibit.ly/"],[href*="t.ly/"],[href*="cutt.ly/"],[href*="bit.ly/"],[href*="upwin.me/"],[href*="the88top.com/"],[href*="wy88.bet/"],[href*="ck88.asia/"],[href*="888paruay.com/"],[href*="miracle55.net/"],[href*="123playx.com/"],[href*="bacara8.com/"],[href*="bacara.link/"],[href*="pgpro789s.com"],[href*="gx356s.win"],[href*="iupdor.com"],[href*="325-lt.net"],[href*="sxsx.life"],[href*="todstud.com"],[href*="xn--72c7cj5azb7hk.com/"],[href*="ย่อลิ้ง.com/"])
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+dunung24.com,dunung24.vip#%#//scriptlet('trusted-replace-node-text', 'script', 'jwpaFrame', 'function prepare(target){', 'function prepare(target){return;')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: fairyanime.net, streaming.tonytonychopper.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+fairyanime.net##[id^="floating-banner-container"]
+streaming.tonytonychopper.com##.overlay
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=fairyanime.net|streaming.tonytonychopper.com
+||cutt.ly^$domain=fairyanime.net|streaming.tonytonychopper.com
+||cutt.cloud^$domain=fairyanime.net|streaming.tonytonychopper.com
+||rebrand.ly^$domain=fairyanime.net|streaming.tonytonychopper.com
+||t.ly^$domain=fairyanime.net|streaming.tonytonychopper.com
+||sxsx.world^$domain=fairyanime.net|streaming.tonytonychopper.com
+||sxsx.life^$domain=fairyanime.net|streaming.tonytonychopper.com
+||banner.tonytonychopper.com^$image,domain=fairyanime.net
+||streaming.tonytonychopper.com/ads/$script,domain=fairyanime.net
+||premiumvertising.com^$domain=fairyanime.net
+||adsco.re^$domain=fairyanime.net
+||cdend.com/c2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1l/ufazeed.mp4$domain=streaming.tonytonychopper.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+fairyanime.net###kosana-content
+fairyanime.net##.kosana-banner
+fairyanime.net##a:has(> img.kosana-banner)
+fairyanime.net##.adsbygoogle
+fairyanime.net##.ad-container
+fairyanime.net##.ad-banner
+fairyanime.net##.ads-container
+fairyanime.net##[id^="google_ads_iframe"]
+fairyanime.net##iframe[src*="doubleclick.net"]
+fairyanime.net##iframe[src*="googlesyndication.com"]
+streaming.tonytonychopper.com##.skip-btn
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+fairyanime.net#%#//scriptlet('prevent-window-open')
+streaming.tonytonychopper.com#%#//scriptlet('trusted-click-element', '#skip-0[onclick], #skip-1[onclick]', '', '', '', '120')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: fwip-tv.com
+! ============================================================
+
+! 1. เซิร์ฟเวอร์คลิปโฆษณา (||ads-me.xyz^, ||googles.video^, ||image.cdend.com^ อยู่ในกฎส่วนกลางแล้ว)
+
+! 2. ปลดล็อกปุ่ม Play และข้ามคลิปโฆษณาก่อนเล่นหนัง (Pre-roll)
+fwip-tv.com#%#//scriptlet('click-element', '[data-player-ad-close]')
+fwip-tv.com#%#//scriptlet('remove-attr', 'disabled', '[data-player-play]')
+fwip-tv.com#%#//scriptlet('set-attr', '[data-player-preroll]', 'data-preroll-ads', '[]')
+fwip-tv.com#%#//scriptlet('prevent-fetch', 'movie_catalog_preroll_config')
+
+! 3. ซ่อนกรอบโฆษณาที่ปิดทับตัวเล่นและแถบข้างตัวเล่น
+fwip-tv.com##.movie-player__ad
+fwip-tv.com##.movie-player__side-ads
+fwip-tv.com##.movie-player__side-ad-column
+fwip-tv.com##[data-player-ad]
+fwip-tv.com##[data-player-side-ads]
+fwip-tv.com##[data-player-preroll]
+
+! 4. โฆษณาลอย (Floating Ads)
+fwip-tv.com###moive_pop
+fwip-tv.com###fix_pop
+fwip-tv.com##.movie-floating-ad
+fwip-tv.com##[data-floating-ad]
+fwip-tv.com##[data-floating-ad-content]
+
+! 5. แบนเนอร์ในหน้าเว็บ
+fwip-tv.com##.movie-ad
+fwip-tv.com###movie-ads-header
+
+! 6. ลิงก์เว็บพนัน/ลิงก์ย่อ
+fwip-tv.com##a[href*="ibit.ly"]
+fwip-tv.com##a[href*="cutt.ly"]
+fwip-tv.com##a[href*="t.ly/"]
+fwip-tv.com##a[href*="yut.red"]
+fwip-tv.com##a[href*="bit.ly"]
+fwip-tv.com##a[href*="chilltip.com"]
+fwip-tv.com##a[href*="sxsx.live"]
+fwip-tv.com##a[href*="ufadark5.com"]
+fwip-tv.com##a[href*="panmun.com"]
+fwip-tv.com##a[href*="ufaf999.world"]
+fwip-tv.com##a[href*="luzybet.vip"]
+fwip-tv.com##a[href*="playwelbet.com"]
+fwip-tv.com##a[href*="miracle55.net"]
+
+! 7. ป้องกันแท็บใหม่และ Pop-up
+fwip-tv.com#%#//scriptlet('prevent-popunder')
+fwip-tv.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: go-mangax.com (โดเมนปัจจุบัน), go-manga.com (redirect มา go-mangax.com)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+go-manga.com,go-mangax.com###sticky-bottom
+go-manga.com,go-mangax.com###sticky-bottom2
+go-manga.com,go-mangax.com###sticky-bottom3
+go-manga.com,go-mangax.com##.sticky-close
+go-manga.com,go-mangax.com##.sticky-bottom-inside
+go-manga.com,go-mangax.com##.sticky-bottom2-inside
+go-manga.com,go-mangax.com##.sticky-bottom3-inside
+go-manga.com,go-mangax.com##.floating_content
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||go-manga.com/link_to.php^
+||go-mangax.com/link_to.php^
+||cutt.ly^$domain=go-manga.com|go-mangax.com
+||t.ly^$domain=go-manga.com|go-mangax.com
+||s.gy^$domain=go-manga.com|go-mangax.com
+||mssz.me^$domain=go-manga.com|go-mangax.com
+||bitt.to^$domain=go-manga.com|go-mangax.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+go-manga.com,go-mangax.com##.center_gomanga
+go-manga.com,go-mangax.com##.center_gomangafixsize
+go-manga.com,go-mangax.com##.center_gomangasolo
+go-manga.com,go-mangax.com##.center_gomangaza
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+go-manga.com,go-mangax.com##a[href*="cutt.ly/"]
+go-manga.com,go-mangax.com##a[href*="t.ly/"]
+go-manga.com,go-mangax.com##a[href*="s.gy/"]
+go-manga.com,go-mangax.com##a[href*="tinyurl.com/"]
+go-manga.com,go-mangax.com##a[href*="mssz.me/"]
+go-manga.com,go-mangax.com##a[href*="bitt.to/"]
+go-manga.com,go-mangax.com##a[href*="goldenbrownbakery.com"]
+go-manga.com,go-mangax.com##a[href*="funky99.biz"]
+go-manga.com,go-mangax.com##a[href*="multeeshop.com"]
+go-manga.com,go-mangax.com##a[href*="miracle55-th.com"]
+go-manga.com,go-mangax.com##a[href*="888paruay.com"]
+go-manga.com,go-mangax.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+go-manga.com,go-mangax.com##a[href*="slow289.com"]
+
+! หมวด: พื้นหลังและรูปแบบการแสดงผล
+go-manga.com,go-mangax.com#$#body { background-image: none !important; background-color: #1a1a1a !important; }
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: goseries4k.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+goseries4k.com##.vipx-item--floating
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||goseries4k.com/wp-content/plugins/ads-vip/assets/css/vipx.min.css$stylesheet
+||cutt.ly^$domain=goseries4k.com
+||t.ly^$domain=goseries4k.com
+||ibit.ly^$domain=goseries4k.com
+||bit.ly^$domain=goseries4k.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+goseries4k.com##.vipx-grid
+goseries4k.com##.vipx-item
+goseries4k.com##.vipx-link
+goseries4k.com##div[data-vx-id]
+goseries4k.com##.list-ads
+goseries4k.com###pm-dessert
+goseries4k.com##.action-hide
+goseries4k.com##aside#rightbar .ads
+
+! หมวด: พื้นหลังและรูปแบบการแสดงผล
+goseries4k.com#$#body { background-image: none !important; background-color: #151515 !important; }
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+goseries4k.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: hubserieshda.com (โดเมนปัจจุบัน), hubserieshds.com (redirect มา hubserieshda.com)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||hubserieshds.com/banner/
+||hubserieshds.com/bframe.php^
+||hubserieshda.com/banner/
+||hubserieshda.com/bframe.php^
+||ibit.ly^$domain=hubserieshds.com|hubserieshda.com
+||cutt.ly^$domain=hubserieshds.com|hubserieshda.com
+||t.ly^$domain=hubserieshds.com|hubserieshda.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+hubserieshds.com,hubserieshda.com##.bannerrow
+hubserieshds.com,hubserieshda.com###banner
+hubserieshds.com,hubserieshda.com##.banner
+hubserieshds.com,hubserieshda.com###bt-ads
+hubserieshds.com,hubserieshda.com###bt-ads-mini
+hubserieshds.com,hubserieshda.com###bt-ads-mini2
+hubserieshds.com,hubserieshda.com###ads-rot
+hubserieshds.com,hubserieshda.com##iframe.bframe
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+hubserieshds.com,hubserieshda.com##a[href*="/go.php?u="]
+hubserieshds.com,hubserieshda.com##a[href*="cutt.ly/"]
+hubserieshds.com,hubserieshda.com##a[href*="t.ly/"]
+hubserieshds.com,hubserieshda.com##a[href*="betflik-4u8.com"]
+hubserieshds.com,hubserieshda.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+hubserieshds.com,hubserieshda.com##a[href*="anccplayer.cyou"]
+hubserieshds.com,hubserieshda.com##a[href*="capy-island.com"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: i-loadzone.com, blog.i-loadzone.com (ติด Cloudflare Challenge — คงกฎเดิมไว้)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||i-loadzone.com/wp-content/themes/dark-download-fast/assets/js/ilz-ad-dock-right.js$script
+||push-sdk.com^$domain=i-loadzone.com
+||bellnewyork.org^$domain=i-loadzone.com
+||accountut.com^$domain=i-loadzone.com
+||llvpn.com^$domain=i-loadzone.com
+||fazedtriers.com^$domain=i-loadzone.com
+||sleevesbarbing.com^$domain=i-loadzone.com
+||warkedmalie.com^$domain=i-loadzone.com
+||letticolivean.com^$domain=i-loadzone.com
+||ey43.com^$domain=i-loadzone.com
+||malijolting.cfd^$domain=i-loadzone.com
+||mamshirt.com^$domain=i-loadzone.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+blog.i-loadzone.com##.ads22
+i-loadzone.com##.ilz-shopee-single-grid-mount
+i-loadzone.com##.ilz-shopee-grid
+i-loadzone.com##.galaksion-ad
+i-loadzone.com##.gadsc1
+i-loadzone.com##.gadsc2
+i-loadzone.com##.gadsc99
+i-loadzone.com##a.asioppsd
+i-loadzone.com##a[rel~="sponsored"]
+i-loadzone.com##.ilz-ads-popup__frame
+i-loadzone.com##iframe[srcdoc*="malijolting.cfd"]
+i-loadzone.com##div[style*="2147483646"]:has(iframe[srcdoc*="malijolting.cfd"])
+i-loadzone.com##html > iframe[style*="opacity: 0"][style*="position: fixed"]
+i-loadzone.com##.adsnow
+
+! หมวด: ป็อปอัป
+||ey43.com^$popup,domain=i-loadzone.com
+||s.shopee.co.th^$popup,domain=i-loadzone.com
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+i-loadzone.com##a[data-ilz-affiliate-router-server="1"]
+i-loadzone.com##a[href*="ilz_ads_manager_affiliate_go"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+i-loadzone.com#%#//scriptlet('prevent-window-open', '/shopee|ey43|ilz_ads_manager_affiliate|ilzGateAff|ilzWatchAff|ilzDownloadAff|ilzContentAff|ilzAdWin_/')
+i-loadzone.com#%#//scriptlet('set-constant', 'Notification.requestPermission', 'noopPromiseResolve')
+i-loadzone.com#%#//scriptlet('prevent-element-src-loading', 'script', '/push-sdk|bellnewyork|accountut|llvpn|sleevesbarbing|fazedtriers|warkedmalie|letticolivean|mamshirt/')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: info-meawtion.com
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||googlesyndication.com^$domain=info-meawtion.com
+||doubleclick.net^$domain=info-meawtion.com
+||googleadservices.com^$domain=info-meawtion.com
+||googletagservices.com^$domain=info-meawtion.com
+||fundingchoicesmessages.google.com^$domain=info-meawtion.com
+||adtrafficquality.google^$domain=info-meawtion.com
+||geniee.jp^$domain=info-meawtion.com
+||genieessp.com^$domain=info-meawtion.com
+||genieesspv.jp^$domain=info-meawtion.com
+||admd.ink^$domain=info-meawtion.com
+||gssprt.jp^$domain=info-meawtion.com
+||sp-gn.com^$domain=info-meawtion.com
+||yads.c.yimg.jp^$domain=info-meawtion.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+info-meawtion.com##.ad-slot
+info-meawtion.com##ins.adsbygoogle
+info-meawtion.com##[id$="_wipead"]
+info-meawtion.com##[class^="gn_wipead_outer_"]
+info-meawtion.com###gn_wipead_close
+info-meawtion.com##iframe[id^="gnpbad_"]
+info-meawtion.com##iframe[id^="google_ads_iframe_"]
+info-meawtion.com##iframe[src*="googlesyndication.com"]
+info-meawtion.com##iframe[src*="doubleclick.net"]
+info-meawtion.com##iframe[src*="genieessp.com"]
+info-meawtion.com##.auto-rewarded-header
+info-meawtion.com##.auto-rewarded-rewarded-ad-button
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+info-meawtion.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: javwow.com, onlysubthai.com (เว็บผู้ใหญ่ — นโยบายเบราว์เซอร์งดเข้าเปิด คงกฎเดิมไว้)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=javwow.com|onlysubthai.com
+||cutt.ly^$domain=javwow.com|onlysubthai.com
+||t.ly^$domain=javwow.com|onlysubthai.com
+||chokbet.now^$domain=javwow.com|onlysubthai.com
+||debetthailand.win^$domain=javwow.com|onlysubthai.com
+||poseidonbet-pos.com^$domain=javwow.com|onlysubthai.com
+||550ww.ing^$domain=javwow.com|onlysubthai.com
+||sexy456bet.com^$domain=javwow.com|onlysubthai.com
+||webadorsite.com^$domain=javwow.com|onlysubthai.com
+||onlysubthai.com/ad-data/
+||onlysubthai.com/video/ufa11k.mp4
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+javwow.com##.banner-grid-container
+javwow.com##.banner-item
+javwow.com###ads_04
+onlysubthai.com##.banner-ads-layer
+onlysubthai.com##.banner-ads-close-all
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+javwow.com,onlysubthai.com##a[href^="https://ibit.ly/"]
+javwow.com,onlysubthai.com##a[href^="https://cutt.ly/"]
+javwow.com,onlysubthai.com##a[href^="https://t.ly/"]
+javwow.com##a[href*="chokbet.now/"]
+javwow.com##a[href*="debetthailand.win/"]
+javwow.com##a[href*="poseidonbet-pos.com/"]
+javwow.com##a[href*="550ww.ing/"]
+javwow.com##a[href*="sexy456bet.com/"]
+javwow.com##a[href*=".webadorsite.com/"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+javwow.com,onlysubthai.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: khoindvn.io.vn
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||wingsmob.com^$domain=khoindvn.io.vn
+||dc9xwpjprguup.cloudfront.net^$domain=khoindvn.io.vn
+||portalfluently.com^$domain=khoindvn.io.vn
+||disleksiaindonesia.com^$domain=khoindvn.io.vn
+||gpcasla.org^$domain=khoindvn.io.vn
+||ukankingwithea.com^$domain=khoindvn.io.vn
+||dyetcannotc.org^$domain=khoindvn.io.vn
+||nresystems.com^$domain=khoindvn.io.vn
+||nypersonprotected.org^$domain=khoindvn.io.vn
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+khoindvn.io.vn##a[href*="//disleksiaindonesia.com/"]
+khoindvn.io.vn##p:has(> a[href="https://muacert.com"])
+khoindvn.io.vn##a[href="https://muacert.com"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+khoindvn.io.vn#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: kingofshojo.com (อัปเดตเครือข่ายโฆษณาใหม่ทั้งหมดจากเบราว์เซอร์จริง)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||pubfuture-ad.com^$domain=kingofshojo.com
+||ondingfoute.com^$domain=kingofshojo.com
+||pubadx.one^$domain=kingofshojo.com
+||a-ads.com^$domain=kingofshojo.com
+||onclckbn.net^$domain=kingofshojo.com
+||onclckmn.com^$domain=kingofshojo.com
+||onclckbnr.com^$domain=kingofshojo.com
+||onclckinp.com^$domain=kingofshojo.com
+||onclckmetrics.com^$domain=kingofshojo.com
+||withoutmoetlairy.cfd^$domain=kingofshojo.com
+||dd133.com^$domain=kingofshojo.com
+||acscdn.com^$domain=kingofshojo.com
+||fedoq.com^$domain=kingofshojo.com
+||rtmark.net^$domain=kingofshojo.com
+||usrpubtrck.com^$domain=kingofshojo.com
+||metricswpsh.com^$domain=kingofshojo.com
+||drimquop.com^$domain=kingofshojo.com
+||fmlabsonline.com^$domain=kingofshojo.com
+||admatic.de^$domain=kingofshojo.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+kingofshojo.com##.adsbygoogle
+kingofshojo.com##[id^="google_ads"]
+kingofshojo.com##[id^="div-gpt-ad"]
+kingofshojo.com##.ad-container
+kingofshojo.com##.ad-wrapper
+kingofshojo.com##.advertisement
+kingofshojo.com##iframe[src*="pubadx"], iframe[src*="pubfuture"], iframe[src*="ondingfoute"], iframe[src*="a-ads.com"], iframe[src*="onclckbn.net"], iframe[id^="google_ads"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+kingofshojo.com#%#//scriptlet('prevent-popunder')
+kingofshojo.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: liquipedia.net
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา (NitroPay & Header Bidding)
+||nitropay.com^$domain=liquipedia.net
+||t.nit.ro^$domain=liquipedia.net
+||nitrocnct.com^$domain=liquipedia.net
+||ad-delivery.net^$domain=liquipedia.net
+||srv.scalibur.io^$domain=liquipedia.net
+||btloader.com^$domain=liquipedia.net
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+liquipedia.net###top-ad
+liquipedia.net###sidebar-ad
+liquipedia.net##.content-ad-block
+liquipedia.net##.content-ad
+liquipedia.net##.dropdown-betting-ad-button
+liquipedia.net##.top-ad-button
+liquipedia.net##div[id^="div-gpt-ad"]
+liquipedia.net##div[id^="rotator-container-"][id$="-ad-container"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: mangaisekaithai.net (โดเมนปัจจุบัน), mangaisekaithai.com (redirect มา .net)
+! ============================================================
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+mangaisekaithai.com,mangaisekaithai.net##.ads
+mangaisekaithai.com,mangaisekaithai.net##.footer-ads
+mangaisekaithai.com,mangaisekaithai.net##.c-ads
+mangaisekaithai.com,mangaisekaithai.net##.ad
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: mangasuper.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+mangasuper.com##div[id^="sticky-ads-bottom"]
+mangasuper.com##.sticky-close
+mangasuper.com##.floating_content
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||mangasuper.com/wp-content/uploads/okam-poster/$image
+||cutt.ly^$domain=mangasuper.com
+||urll.to^$domain=mangasuper.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+mangasuper.com##.okam-top
+mangasuper.com##.okam-row
+mangasuper.com##div[id="block-9"]:has(a[href*="link_to.php"], a[href*="ibit.ly"], a[href*="cutt.ly"], img)
+mangasuper.com##div[id="block-10"]:has(a[href*="link_to.php"], a[href*="ibit.ly"], a[href*="cutt.ly"], img)
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+mangasuper.com##a[href^="/link_to.php"]
+mangasuper.com##a[href*="ibit.ly"]
+mangasuper.com##a[href*="cutt.ly/"]
+mangasuper.com##a[href*="urll.to/"]
+mangasuper.com##a[href*="pokbet"]
+mangasuper.com##a[href*="debet"]
+mangasuper.com##a[href*="goldenbrownbakery.com"]
+mangasuper.com##a[href*="funky99.biz"]
+mangasuper.com##a[href*="multeeshop.com"]
+mangasuper.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: mawtoload.com
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||cleverwebserver.com^$domain=mawtoload.com
+||traffmovie.com^$domain=mawtoload.com
+||buddievidian.com^$domain=mawtoload.com
+||disleksiaindonesia.com^$domain=mawtoload.com
+||renamereptiliantrance.com^$domain=mawtoload.com
+||gpcasla.org^$domain=mawtoload.com
+||mamshirt.com^$domain=mawtoload.com
+||nresystems.com^$domain=mawtoload.com
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+mawtoload.com#%#//scriptlet('set-constant', 'dlInit', 'true')
+mawtoload.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: movie911hd.co (โดเมนปัจจุบัน), movie911hd.com (redirect มา .co)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+movie911hd.com,movie911hd.co###banner_popup
+movie911hd.com,movie911hd.co###banner_backdrop
+movie911hd.com,movie911hd.co###video_overlay_a
+movie911hd.com,movie911hd.co###leftBanner
+movie911hd.com,movie911hd.co###rightBanner
+movie911hd.com,movie911hd.co##.side-banner
+movie911hd.com,movie911hd.co###ads_fix_footer
+movie911hd.com,movie911hd.co###fix_footer
+movie911hd.com,movie911hd.co###fix_footer2
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||movie911hd.com/ads/
+||movie911hd.co/ads/
+||sv1.cdnbm168.xyz/ads/$media,domain=movie911hd.com|movie911hd.co
+||sv2.cdnbm168.xyz/media/ufagool.mp4$domain=movie911hd.com|movie911hd.co
+||sv2.cdnbm168.xyz/media/sexygame661.mp4$domain=movie911hd.com|movie911hd.co
+||sv2.cdnbm168.xyz/media/brazil9992.mp4$domain=movie911hd.com|movie911hd.co
+||sv2.cdnbm168.xyz/media/PGW441.mp4$domain=movie911hd.com|movie911hd.co
+||cutt.ly^$domain=movie911hd.com|movie911hd.co
+||t.ly^$domain=movie911hd.com|movie911hd.co
+||ibit.ly^$domain=movie911hd.com|movie911hd.co
+||bit.ly^$domain=movie911hd.com|movie911hd.co
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+movie911hd.com,movie911hd.co##.cg-ad
+movie911hd.com,movie911hd.co###ui-xheader
+movie911hd.com,movie911hd.co###ui-xtop
+movie911hd.com,movie911hd.co###ui-xunder
+movie911hd.com,movie911hd.co###ui-xfooter
+movie911hd.com,movie911hd.co##.signup_button
+movie911hd.com,movie911hd.co##a.banner-link
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+movie911hd.com,movie911hd.co##a[href*="cutt.ly/"]
+movie911hd.com,movie911hd.co##a[href*="t.ly/"]
+movie911hd.com,movie911hd.co##a[href*="ibit.ly/"]
+movie911hd.com,movie911hd.co##a[href*="tinyurl.com/"]
+movie911hd.com,movie911hd.co##a[href*="storage.googleapis.com/spr_redirect/"]
+movie911hd.com,movie911hd.co##a[href*="xn--365-1kl1e3c8a5a9q.live"]
+movie911hd.com,movie911hd.co##a[href*="miracle55.net"]
+movie911hd.com,movie911hd.co##a[href*="saclub888v9.com"]
+movie911hd.com,movie911hd.co##a[href*="ufaclub8888v10.com"]
+movie911hd.com,movie911hd.co##a[href*="df-play.com"]
+movie911hd.com,movie911hd.co##a[href*="888paruay.com"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+movie911hd.com,movie911hd.co#%#//scriptlet('set-constant', 'bannerPopups', 'emptyArr')
+movie911hd.com,movie911hd.co#%#//scriptlet('set-constant', 'adSettings', 'emptyArr')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: nano-manga.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+nano-manga.com###sticky-ads-bottom
+nano-manga.com###sticky-ads-bottom2
+nano-manga.com###sticky-ads-bottom3
+nano-manga.com##.sticky-close
+nano-manga.com##.floating_content
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||nano-manga.com/link_to.php^
+||nano-manga.com/wp-content/uploads/okam-poster/$image
+||cutt.ly^$domain=nano-manga.com
+||urll.to^$domain=nano-manga.com
+||s.gy^$domain=nano-manga.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+nano-manga.com##.okam-top
+nano-manga.com##.okam-row
+nano-manga.com###block-5:has(a[href*="link_to.php"], a[href*="ibit.ly"], a[href*="cutt.ly"], img)
+nano-manga.com###block-6:has(a[href*="link_to.php"], a[href*="ibit.ly"], a[href*="cutt.ly"], img)
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+nano-manga.com##a[href^="/link_to.php?url="]
+nano-manga.com##a[href*="cutt.ly/"]
+nano-manga.com##a[href*="urll.to/"]
+nano-manga.com##a[href*="s.gy/"]
+nano-manga.com##a[href*="goldenbrownbakery.com"]
+nano-manga.com##a[href*="funky99.biz"]
+nano-manga.com##a[href*="multeeshop.com"]
+nano-manga.com##a[href*="boxingtrainingfitness.com"]
+nano-manga.com##a[href*="phet168.com"]
+nano-manga.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: nanoplayer.zip (ติด Cloudflare 403 — คงกฎเดิมไว้)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||nanoplayer.zip/video/supreme.mp4
+||nanoplayer.zip/video/we356.mp4
+||nanoplayer.zip/video/me356.mp4
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+nanoplayer.zip#%#//scriptlet('trusted-replace-node-text', 'script', 'goplayer({', '"ads":', '"disabledAds":')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: player.marimo.me (กำลังปรับปรุง under renovation — คงกฎสำรองไว้)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||blockadsnot.com/uswds.min.js$script,domain=player.marimo.me
+||dnhfi5nn2dt67.cloudfront.net/bag.min.js$script,domain=player.marimo.me
+||ddrsemxv.com/s.js$script,domain=player.marimo.me
+||qvorcqfon.com/eidl.js$script,domain=player.marimo.me
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: playlist.streamhls1688.com (ตัวเล่นฝังของ 037-hddmovies.com ฯลฯ)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||playlist.streamhls1688.com/ad-playlists/
+||playlist.streamhls1688.com/api/player/*/event
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+playlist.streamhls1688.com###adgate-popup, #adgate-ad-click, #adgate-cta, #adgate-ad-status, #adgate-skip, #adgate-ad-player
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+playlist.streamhls1688.com#%#//scriptlet('json-prune-fetch-response', 'ad_gate.ads ad_gate.popup ad_gate.min_gate_seconds', 'ad_gate.gate_token', '/session')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: rongyok.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+rongyok.com##[id^="content-modal-overlay"]
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+rongyok.com##[id^="loadingMessage"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+rongyok.com#%#//scriptlet('set-constant', 'availableAds', 'emptyArr')
+rongyok.com#%#//scriptlet('set-constant', 'isDisplayingContent', 'false')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: sing-manga.com
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=sing-manga.com
+||cutt.ly^$domain=sing-manga.com
+||s.gy^$domain=sing-manga.com
+||sing-manga.com/wp-content/uploads/*728x200*.gif$image
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+sing-manga.com##.ads
+sing-manga.com##div[style*="text-align: center"][style*="margin: 30px 0px"]
+sing-manga.com##img[src*="image.cdend.com"]
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+sing-manga.com##a[href*="ibit.ly"]
+sing-manga.com##a[href*="cutt.ly/"]
+sing-manga.com##a[href*="s.gy/"]
+sing-manga.com##a[href*="huaylike"]
+sing-manga.com##a[href*="lalikabet"]
+sing-manga.com##a[href*="1stgame"]
+sing-manga.com##a[href*="8xbet-vvip"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: slowmanga.net (โดเมนปัจจุบัน), slow-manga.com, slow-manga.net (redirect มา slowmanga.net)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||ibit.ly^$domain=slow-manga.com|slow-manga.net|slowmanga.net
+||cutt.ly^$domain=slow-manga.com|slow-manga.net|slowmanga.net
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+slow-manga.com,slow-manga.net,slowmanga.net##.header-ads-section
+slow-manga.com,slow-manga.net,slowmanga.net##img[src*="728x200"]
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="ibit.ly"]
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="cutt.ly/"]
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="8xbet"]
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="lalika"]
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="sexy365bet"]
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="mahagame66"]
+slow-manga.com,slow-manga.net,slowmanga.net##a[href*="ufazeed"]
+! ลิงก์ "สล็อต" ใน footer
+slowmanga.net##a[href*="sempower.com"]
+slowmanga.net##a[href*="cityclubapp.com"]
+slowmanga.net##a[href*="arapahoecafe.com"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: speed-manga.com (โดเมนปัจจุบัน), speed-manga.net (redirect มา .com)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+speed-manga.net,speed-manga.com##.tt_bfx
+speed-manga.net,speed-manga.com##.tt_bfxl
+speed-manga.net,speed-manga.com##.tt_bfxr
+speed-manga.net,speed-manga.com##.tt_bfxb
+speed-manga.net,speed-manga.com##.close-ad
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||cutt.ly^$domain=speed-manga.net|speed-manga.com
+||cutly.ink^$domain=speed-manga.net|speed-manga.com
+||go2link.io^$domain=speed-manga.net|speed-manga.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+speed-manga.net,speed-manga.com##.dessert-frame
+speed-manga.net,speed-manga.com###i8cqsek3wi7
+speed-manga.net,speed-manga.com##.mlb
+speed-manga.net,speed-manga.com##.kln
+speed-manga.net,speed-manga.com###c8029w01
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา (รวมลิงก์ซ่อน Base64 ใน data-bcl-url บนหน้าตอน)
+speed-manga.net,speed-manga.com##a[data-bcl-url]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: up-manga.com
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+up-manga.com##[id^="sticky-bottom"]
+up-manga.com##.sticky-close
+up-manga.com##.floating_content
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||up-manga.com/link_to.php^
+||ibit.ly^$domain=up-manga.com
+||t.ly^$domain=up-manga.com
+||cutt.ly^$domain=up-manga.com
+||tinyurl.com^$domain=up-manga.com
+||s.gy^$domain=up-manga.com
+||urll.to^$domain=up-manga.com
+||happylukepromos.com^$domain=up-manga.com
+||88livecasinohouse.com^$domain=up-manga.com
+||miracle55.net^$domain=up-manga.com
+||8x8win.tech^$domain=up-manga.com
+||kamo-99s.com^$domain=up-manga.com
+||funky99.biz^$domain=up-manga.com
+||crypto-thb.com^$domain=up-manga.com
+||goldenbrownbakery.com^$domain=up-manga.com
+||888paruay.com^$domain=up-manga.com
+||medyumseyfullahhoca.com^$domain=up-manga.com
+||tnfish.org^$domain=up-manga.com
+||xn--365-1kl1e3c8a5a9q.fan^$domain=up-manga.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+up-manga.com##.center_upmanga
+up-manga.com##.center_upmanga3
+up-manga.com##.center_upmangaza
+up-manga.com##.center_upmangaza3
+up-manga.com##.center_upmangasolo
+up-manga.com##.center_upmangasolo3
+
+! หมวด: พื้นหลังและรูปแบบการแสดงผล
+up-manga.com#$#body { background-image: none !important; background-color: #1a1a1a !important; }
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+up-manga.com##a[href^="/link_to.php"]
+up-manga.com##a[href*="ibit.ly"]
+up-manga.com##a[href*="cutt.ly"]
+up-manga.com##a[href*="t.ly/"]
+up-manga.com##a[href*="tinyurl.com/"]
+up-manga.com##a[href*="s.gy/"]
+up-manga.com##a[href*="urll.to/"]
+up-manga.com##a[href*="pgk44"]
+up-manga.com##a[href*="ufabet"]
+up-manga.com##a[href*="miracle55-th.com"]
+up-manga.com##a[href*="phet168.com"]
+up-manga.com##a[href*="slow289.com"]
+up-manga.com##a[href*="befunplay567.com"]
+up-manga.com##a[href*="g2grich888.tech"]
+up-manga.com##a[href*="engfootball.com"]
+up-manga.com##a[href*="soft666.org"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+up-manga.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: xn--l3c0azab5a2gta.com (สดในเมะ.com)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||cutt.ly^$domain=xn--l3c0azab5a2gta.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+xn--l3c0azab5a2gta.com##.ads
+xn--l3c0azab5a2gta.com##.adds:has(img[src*="728x200"])
+xn--l3c0azab5a2gta.com##.fb_iframe_widget
+xn--l3c0azab5a2gta.com##div#fb-root
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+xn--l3c0azab5a2gta.com##a[href*="cutt.ly/"]
+xn--l3c0azab5a2gta.com##a[href*="huaylike7.com"]
+xn--l3c0azab5a2gta.com##a[href*="8xbet-vvip"]
+
+! ============================================================
 ! เว็บไซต์ / ขอบเขต: โดเมนเก่า / ไม่ตอบสนอง / ปิดตัว (เก็บสำรองไว้) — ยืนยันในเบราว์เซอร์ 2026-12-16
 ! ============================================================
 
