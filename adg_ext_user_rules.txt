@@ -529,6 +529,7 @@ dunung24.com,dunung24.vip#%#//scriptlet('trusted-replace-node-text', 'script', '
 
 ! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
 fairyanime.net##[id^="floating-banner-container"]
+fairyanime.net###catfish-master-container
 streaming.tonytonychopper.com##.overlay
 
 ! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
@@ -541,6 +542,7 @@ streaming.tonytonychopper.com##.overlay
 ||sxsx.life^$domain=fairyanime.net|streaming.tonytonychopper.com
 ||banner.tonytonychopper.com^$image,domain=fairyanime.net
 ||streaming.tonytonychopper.com/ads/$script,domain=fairyanime.net
+||fairyanime.net/assets/css/banner.css$stylesheet
 ||premiumvertising.com^$domain=fairyanime.net
 ||adsco.re^$domain=fairyanime.net
 ||cdend.com/c2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1l/ufazeed.mp4$domain=streaming.tonytonychopper.com
