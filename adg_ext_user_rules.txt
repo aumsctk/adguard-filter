@@ -928,3 +928,24 @@ fwip-tv.com##a[href*="chilltip.com"]
 ! 7. ป้องกันการเด้งแท็บใหม่และ Pop-up กวนใจ
 fwip-tv.com#%#//scriptlet('prevent-popunder')
 fwip-tv.com#%#//scriptlet('prevent-window-open')
+
+! AdGuard user rules: 25-hdd.com / 25-hd.com
+
+! ซ่อนกล่องแบนเนอร์ทั้งหมด
+25-hdd.com,25-hd.com##.main-banner
+25-hdd.com,25-hd.com##div.banner
+25-hdd.com,25-hd.com##div[class*="banner-f"]
+25-hdd.com,25-hd.com##.banner-float
+25-hdd.com,25-hd.com##.sidebar-banner-left
+25-hdd.com,25-hd.com##.sidebar-banner-right
+25-hdd.com,25-hd.com##.player-promo-box
+
+! สำรอง: ซ่อนลิงก์โฆษณาที่ใช้ลิงก์ย่อ (short link) ที่หลุดรอดมา
+25-hdd.com,25-hd.com##a[href*="cutt.ly/"]
+25-hdd.com,25-hd.com##a[href*="t.ly/"]
+25-hdd.com,25-hd.com##a[href*="ibit.ly/"]
+25-hdd.com,25-hd.com##a[href*="register?"]
+
+! ไม่ให้โหลดภาพแบนเนอร์ .gif (โปสเตอร์หนังเป็น .jpg จึงไม่โดนบล็อก)
+||25-hd.com/wp-content/uploads/*.gif$image
+||25-hdd.com/wp-content/uploads/*.gif$image
