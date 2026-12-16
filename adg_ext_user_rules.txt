@@ -4,6 +4,15 @@
 ! i-LOADZONE: ซ่อนเฉพาะ .ilz-ads-popup__frame; อย่าซ่อน .ilz-ads-popup ทั้งหมด เพราะมีปุ่มดาวน์โหลดจริง
 ! rongyok.com: ห้ามซ่อน .content-banner / .promotional-content / .marketing-widget เพราะเป็นตัวล่อตรวจจับ AdBlock (#client-environment-warning)
 ! 24playerhd.com: ห้ามซ่อน .afs_ads เพราะเป็นตัวล่อตรวจจับ AdBlock
+! vcrdb.net: ห้ามซ่อน .ad_row / .adbannertop เพราะเป็นตัวล่อตรวจจับ AdBlock
+! lagoonscans.net: ห้ามบล็อก i0.wp.com - i3.wp.com เพราะเป็น CDN รูปมังงะจริง
+!
+! เพิ่มเติมจากบุ๊กมาร์ก Microsoft Edge (ตรวจเบราว์เซอร์จริง 2026-12-16):
+!   aimhaven.com (บล็อก Malvertising popunder ปลอม Dropbox + แบนเนอร์ข้าง), ankergames.net (Monetag/PropellerAds),
+!   lagoonscans.net/.com (ย้ายจาก .com -> .net + บล็อก #lgsBox และ popunder), platinmods.com (Primis ads),
+!   repack-games.com (DMP/DSP trackers), skidrowreloaded.com (Adcash click-hijack popunder),
+!   toon-read.blogspot.com (A-ADS), vcrdb.net (NitroPay + AdSense), watermarkremover.io (AdSense),
+!   zerogameth.com (แบนเนอร์เว็บพนัน + #clintAdRoot ลอย)
 !
 ! สรุปสถานะโดเมน (ตรวจเบราว์เซอร์จริง 2026-12-16):
 !   [เปลี่ยนโดเมนแล้ว - อัปเดตกฎแล้ว]
@@ -215,6 +224,29 @@
 abysscdn.com###overlay
 
 ! ============================================================
+! เว็บไซต์ / ขอบเขต: aimhaven.com (บล็อก Malvertising popunder ปลอม Dropbox และแบนเนอร์ข้าง)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||lycidaeestradoscare.com^$document,popup,domain=aimhaven.com
+||lycidaeestradoscare.com^$domain=aimhaven.com
+||hipparchiahost.lol^$document,popup
+||parnassiushell.lol^$document,popup
+||aimhaven.com/wp-content/uploads/2026/03/game.gif$image
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+aimhaven.com###media_image-25
+aimhaven.com###media_image-26
+aimhaven.com###media_image-27
+aimhaven.com###text-2:has(a[href*="prizerebel.com"])
+aimhaven.com##a[href*="prizerebel.com"]
+aimhaven.com##a[href*="/play-manga"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+aimhaven.com#%#//scriptlet('prevent-popunder')
+aimhaven.com#%#//scriptlet('prevent-window-open')
+
+! ============================================================
 ! เว็บไซต์ / ขอบเขต: anime-masterx.com
 ! ============================================================
 
@@ -279,6 +311,19 @@ animeruka.com##.animeruka-bg
 animeruka.com##.code-block:has(#ad-group-a, #ad-group-b, #ad-group-c1, #ad-group-c2, #animerukaads1, #animerukaads2, #animerukaads3, #animerukaads4, #animerukaads5, a[href*="ibit.ly"], a[href*="cutt.ly"], a[href*="t.ly/"])
 animeruka.com##.module_home_x:has(#animerukaads1)
 animeruka.com##center:has(#animerukaads4, #animerukaads5)
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: ankergames.net (บล็อก Monetag / PropellerAds popunder)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||llvpn.com^$domain=ankergames.net
+||my.rtmark.net^$domain=ankergames.net
+||luugy.com^$domain=ankergames.net
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+ankergames.net#%#//scriptlet('prevent-popunder')
+ankergames.net#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: applejr.net, applejr.xyz (กลับมาออนไลน์แล้ว — บล็อก fake reCAPTCHA และ native ads ใหม่)
@@ -859,6 +904,31 @@ kingofshojo.com#%#//scriptlet('prevent-popunder')
 kingofshojo.com#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
+! เว็บไซต์ / ขอบเขต: lagoonscans.net (โดเมนปัจจุบัน), lagoonscans.com (หน้าแจ้งย้ายโดเมน)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+lagoonscans.com,lagoonscans.net###lgsBox
+lagoonscans.com,lagoonscans.net##.lgs-box
+lagoonscans.com,lagoonscans.net###lgsX
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||displayvertising.com^$domain=lagoonscans.com|lagoonscans.net
+||antiadblocksystems.com^$domain=lagoonscans.com|lagoonscans.net
+||premiumvertising.com^$domain=lagoonscans.com|lagoonscans.net
+||adsco.re^$domain=lagoonscans.com|lagoonscans.net
+||pilsnutec.com^$domain=lagoonscans.com|lagoonscans.net
+||awlfrbjccf.com^$domain=lagoonscans.com|lagoonscans.net
+||nlrumpgvgrrs.com^$domain=lagoonscans.com|lagoonscans.net
+||dzfocgtxql.com^$domain=lagoonscans.com|lagoonscans.net
+||d3cod80thn7qnd.cloudfront.net^$domain=lagoonscans.com|lagoonscans.net
+||d2j042cj1421wi.cloudfront.net^$domain=lagoonscans.com|lagoonscans.net
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+lagoonscans.com,lagoonscans.net#%#//scriptlet('prevent-popunder')
+lagoonscans.com,lagoonscans.net#%#//scriptlet('prevent-window-open')
+
+! ============================================================
 ! เว็บไซต์ / ขอบเขต: liquipedia.net
 ! ============================================================
 
@@ -1043,6 +1113,28 @@ nano-manga.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
 nanoplayer.zip#%#//scriptlet('trusted-replace-node-text', 'script', 'goplayer({', '"ads":', '"disabledAds":')
 
 ! ============================================================
+! เว็บไซต์ / ขอบเขต: platinmods.com (บล็อก Primis video/display ads ในหน้ากระทู้)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||primis.tech^$domain=platinmods.com
+||doubleclick.net^$domain=platinmods.com
+||rubiconproject.com^$domain=platinmods.com
+||id5-sync.com^$domain=platinmods.com
+||sharethrough.com^$domain=platinmods.com
+||quantserve.com^$domain=platinmods.com
+||adsrvr.org^$domain=platinmods.com
+||nexx360.io^$domain=platinmods.com
+||fwmrm.net^$domain=platinmods.com
+||intentiq.com^$domain=platinmods.com
+||lijit.com^$domain=platinmods.com
+||rlcdn.com^$domain=platinmods.com
+||tremorhub.com^$domain=platinmods.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+platinmods.com###adDisplayBanner
+
+! ============================================================
 ! เว็บไซต์ / ขอบเขต: player.marimo.me (กำลังปรับปรุง under renovation — คงกฎสำรองไว้)
 ! ============================================================
 
@@ -1065,6 +1157,22 @@ playlist.streamhls1688.com###adgate-popup, #adgate-ad-click, #adgate-cta, #adgat
 
 ! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
 playlist.streamhls1688.com#%#//scriptlet('json-prune-fetch-response', 'ad_gate.ads ad_gate.popup ad_gate.min_gate_seconds', 'ad_gate.gate_token', '/session')
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: repack-games.com (บล็อกสคริปต์ Ad-Tech / DMP Trackers)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||dtscout.com^$domain=repack-games.com
+||dtscdn.com^$domain=repack-games.com
+||dtssrv.com^$domain=repack-games.com
+||crwdcntrl.net^$domain=repack-games.com
+||ozlinedsp.com^$domain=repack-games.com
+||newshinyd.com^$domain=repack-games.com
+||yetansd.com^$domain=repack-games.com
+||mrktmtrcs.net^$domain=repack-games.com
+||onaudience.com^$domain=repack-games.com
+||histats.com^$domain=repack-games.com
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: rongyok.com
@@ -1103,6 +1211,20 @@ sing-manga.com##a[href*="huaylike"]
 sing-manga.com##a[href*="lalikabet"]
 sing-manga.com##a[href*="1stgame"]
 sing-manga.com##a[href*="8xbet-vvip"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: skidrowreloaded.com (บล็อก Adcash click-hijack popunder)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||yamaexchange.com^$domain=skidrowreloaded.com
+||usrpubtrck.com^$domain=skidrowreloaded.com
+||bufingarribes.com^$document,popup,domain=skidrowreloaded.com
+||bufingarribes.com^$domain=skidrowreloaded.com
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+skidrowreloaded.com#%#//scriptlet('prevent-popunder')
+skidrowreloaded.com#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: slowmanga.net (โดเมนปัจจุบัน), slow-manga.com, slow-manga.net (redirect มา slowmanga.net)
@@ -1154,6 +1276,19 @@ speed-manga.net,speed-manga.com###c8029w01
 
 ! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา (รวมลิงก์ซ่อน Base64 ใน data-bcl-url บนหน้าตอน)
 speed-manga.net,speed-manga.com##a[data-bcl-url]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: toon-read.blogspot.com (บล็อก A-ADS sidebar widget)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||a-ads.com^$domain=toon-read.blogspot.com
+||crwdcntrl.net^$domain=toon-read.blogspot.com
+||adtrafficquality.google^$domain=toon-read.blogspot.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+toon-read.blogspot.com###HTML17:has(iframe[src*="a-ads.com"])
+toon-read.blogspot.com##iframe[src*="a-ads.com"]
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: up-manga.com
@@ -1218,6 +1353,45 @@ up-manga.com##a[href*="soft666.org"]
 up-manga.com#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
+! เว็บไซต์ / ขอบเขต: vcrdb.net (บล็อก NitroPay + Google AdSense; ไม่ซ่อน .ad_row ตัวล่อตรวจ AdBlock)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||nitropay.com^$domain=vcrdb.net
+||t.nit.ro^$domain=vcrdb.net
+||ad-delivery.net^$domain=vcrdb.net
+||btloader.com^$domain=vcrdb.net
+||googlesyndication.com^$domain=vcrdb.net
+||imasdk.googleapis.com^$domain=vcrdb.net
+||adtrafficquality.google^$domain=vcrdb.net
+||3lift.com^$domain=vcrdb.net
+||casalemedia.com^$domain=vcrdb.net
+||openx.net^$domain=vcrdb.net
+||smartadserver.com^$domain=vcrdb.net
+||criteo.com^$domain=vcrdb.net
+||hadron.ad.gt^$domain=vcrdb.net
+||demdex.net^$domain=vcrdb.net
+||srv.scalibur.io^$domain=vcrdb.net
+||iiqapps.com^$domain=vcrdb.net
+||unrulymedia.com^$domain=vcrdb.net
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+vcrdb.net###ad-topbar
+vcrdb.net###ad-container
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: watermarkremover.io (บล็อก Google AdSense)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||doubleclick.net^$domain=watermarkremover.io
+||googlesyndication.com^$domain=watermarkremover.io
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+watermarkremover.io##[class^="GoogleAd__AdWrapper"]
+watermarkremover.io##ins.adsbygoogle
+
+! ============================================================
 ! เว็บไซต์ / ขอบเขต: xn--l3c0azab5a2gta.com (สดในเมะ.com)
 ! ============================================================
 
@@ -1234,6 +1408,36 @@ xn--l3c0azab5a2gta.com##div#fb-root
 xn--l3c0azab5a2gta.com##a[href*="cutt.ly/"]
 xn--l3c0azab5a2gta.com##a[href*="huaylike7.com"]
 xn--l3c0azab5a2gta.com##a[href*="8xbet-vvip"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: zerogameth.com (บล็อกแบนเนอร์เว็บพนันไทยและกล่องโฆษณาลอย)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+zerogameth.com###clintAdRoot
+zerogameth.com##.clint-ad-root
+zerogameth.com###clintAdSettings
+zerogameth.com###clintLeftAdSection
+zerogameth.com###clintRightAdSection
+zerogameth.com###clintBottomAdSection
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||cutt.ly^$domain=zerogameth.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+zerogameth.com###ad-wrapper
+zerogameth.com###home-ad-top68
+zerogameth.com##.ads-grid
+zerogameth.com###slot-banner1
+zerogameth.com##.slot-banner
+zerogameth.com##img.zg-banner-img
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+zerogameth.com##a[href*="cutt.ly/"]
+zerogameth.com##a[href*="ufabet1688us.org"]
+zerogameth.com##a[href*="loveyou88.me"]
+zerogameth.com##a[href*="loveyou89.me"]
+zerogameth.com##footer a[href*="dragon444s.com"], footer a[href*="luca77.me"], footer a[href*="b52club.exposed"], footer a[href*="xoilac"], footer a[href*="cakhiatv"], footer a[href*="cactomain.co"], footer a[href*="dsion.io"], footer a[href*="tructiepbongda"]
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: โดเมนเก่า / ไม่ตอบสนอง / ปิดตัว (เก็บสำรองไว้) — ยืนยันในเบราว์เซอร์ 2026-12-16
