@@ -7,10 +7,10 @@
 ! vcrdb.net: ห้ามซ่อน .ad_row / .adbannertop เพราะเป็นตัวล่อตรวจจับ AdBlock
 ! lagoonscans.net: ห้ามบล็อก i0.wp.com - i3.wp.com เพราะเป็น CDN รูปมังงะจริง
 !
-! เพิ่มเติมจากบุ๊กมาร์ก Microsoft Edge (ตรวจเบราว์เซอร์จริง 2026-12-16):
+! เพิ่มเติมจากบุ๊กมาร์ก Microsoft Edge (ตรวจเบราว์เซอร์จริง 2026-12-16/17):
 !   aimhaven.com (บล็อก Malvertising popunder ปลอม Dropbox + แบนเนอร์ข้าง), ankergames.net (Monetag/PropellerAds),
-!   lagoonscans.net/.com (ย้ายจาก .com -> .net + บล็อก #lgsBox และ popunder), platinmods.com (Primis ads),
-!   repack-games.com (DMP/DSP trackers), skidrowreloaded.com (Adcash click-hijack popunder),
+!   lagoonscans.net/.com (ย้ายจาก .com -> .net + บล็อก #lgsBox และ popunder), mangablackcat.com (แบนเนอร์ /akjsoa/ + แถบลอยล่าง + premiumvertising),
+!   platinmods.com (Primis ads), repack-games.com (DMP/DSP trackers), skidrowreloaded.com (Adcash click-hijack popunder),
 !   toon-read.blogspot.com (A-ADS), vcrdb.net (NitroPay + AdSense), watermarkremover.io (AdSense),
 !   zerogameth.com (แบนเนอร์เว็บพนัน + #clintAdRoot ลอย)
 !
@@ -951,6 +951,31 @@ liquipedia.net##.dropdown-betting-ad-button
 liquipedia.net##.top-ad-button
 liquipedia.net##div[id^="div-gpt-ad"]
 liquipedia.net##div[id^="rotator-container-"][id$="-ad-container"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: mangablackcat.com (ห้ามบล็อก cdn.mangablackcat.com ทั้งโดเมน เพราะรูปมังงะอยู่ใน /images/uploads/manga/)
+! ============================================================
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+mangablackcat.com##[data-mbc-bottom-strip]
+mangablackcat.com##[data-mbc-bottom-strip-close]
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||cdn.mangablackcat.com/akjsoa/$image,domain=mangablackcat.com
+||mangablackcat.com/images/close-btn-25x25.png$image,domain=mangablackcat.com
+||premiumvertising.com^$domain=mangablackcat.com
+||cutt.ly^$domain=mangablackcat.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+mangablackcat.com##section[aria-label="Advertisements"]
+mangablackcat.com##a:has(> img[src*="/akjsoa/"])
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+mangablackcat.com##a[rel~="sponsored"][href*="cutt.ly/"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+mangablackcat.com#%#//scriptlet('prevent-popunder')
+mangablackcat.com#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: mangaisekaithai.net (โดเมนปัจจุบัน), mangaisekaithai.com (redirect มา .net)
