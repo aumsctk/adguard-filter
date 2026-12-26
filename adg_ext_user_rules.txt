@@ -234,12 +234,21 @@
 ! หมายเหตุ: แก้ Anti-Adblock 2 ชั้นที่ล็อกคุณภาพวิดีโอต่ำสุด (ห้ามซ่อน .vjs-ad/.adsbox และต้องอนุญาต breaks.js + HEAD probe)
 ! ============================================================
 
-! หมวด: ยกเว้นเพื่อผ่านการตรวจจับ AdBlock และปลดล็อกคุณภาพ HD/Full HD
-@@||iamcdn.net/player-v5/plugins/abyssplayer.breaks.js$script,domain=abyssplayer.com|abysscdn.com|abyss.to
-@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xmlhttprequest,domain=abyssplayer.com|abysscdn.com|abyss.to
+! หมวด: ยกเว้นเพื่อผ่านการตรวจจับ AdBlock และปลดล็อกคุณภาพ HD/Full HD (รองรับทั้งคอมและมือถือ iOS Safari)
+@@||iamcdn.net/player-v5/plugins/abyssplayer.breaks.js$domain=abyssplayer.com|abysscdn.com|abyss.to
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=abyssplayer.com|abysscdn.com|abyss.to
 @@||abyssplayer.com^$generichide
 @@||abysscdn.com^$generichide
 @@||abyss.to^$generichide
+abyssplayer.com,abysscdn.com,abyss.to#@#.adsbox
+abyssplayer.com,abysscdn.com,abyss.to#@#.ad-banner
+abyssplayer.com,abysscdn.com,abyss.to#@#.ad-placement
+abyssplayer.com,abysscdn.com,abyss.to#@#.ad-unit
+abyssplayer.com,abysscdn.com,abyss.to#@#.pub_300x250
+abyssplayer.com,abysscdn.com,abyss.to#@#.textads
+abyssplayer.com,abysscdn.com,abyss.to#@#.sponsor-ad
+abyssplayer.com,abysscdn.com,abyss.to#@#.vjs-ad
+abyssplayer.com,abysscdn.com,abyss.to#$#.adsbox.ad-banner.ad-placement.ad-unit.pub_300x250.textads.sponsor-ad { display: block !important; visibility: visible !important; height: 10px !important; width: 10px !important; }
 
 ! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
 abysscdn.com###overlay
