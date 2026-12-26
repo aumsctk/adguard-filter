@@ -6,6 +6,7 @@
 ! 24playerhd.com: ห้ามซ่อน .afs_ads เพราะเป็นตัวล่อตรวจจับ AdBlock
 ! vcrdb.net: ห้ามซ่อน .ad_row / .adbannertop เพราะเป็นตัวล่อตรวจจับ AdBlock
 ! lagoonscans.net: ห้ามบล็อก i0.wp.com - i3.wp.com เพราะเป็น CDN รูปมังงะจริง
+! abyssplayer.com / abysscdn.com: ต้องเปิดข้อยกเว้น generichide + breaks.js + HEAD probe เพื่อปลดล็อกคุณภาพ HD (แก้เตือนลดคุณภาพขณะเปิด AdBlock)
 !
 ! เพิ่มเติมจากบุ๊กมาร์ก Microsoft Edge (ตรวจเบราว์เซอร์จริง 2026-12-16/17):
 !   aimhaven.com (บล็อก Malvertising popunder ปลอม Dropbox + แบนเนอร์ข้าง), ankergames.net (Monetag/PropellerAds),
@@ -189,8 +190,16 @@
 ! เว็บไซต์ / ขอบเขต: 9nung.com (ปัจจุบัน redirect ไป 9.9nung.com — กฎครอบคลุม subdomain อยู่แล้ว)
 ! ============================================================
 
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+9nung.com###adsnon-float
+9nung.com###adsplayer
+
 ! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
 ||9nung.com/wp-json/ads-non/$xhr,domain=9nung.com
+||9nung.com/wp-content/uploads/m9-data/$xhr,domain=9nung.com
+||9nung.com/m9-assets/ui-v*.js$script,domain=9nung.com
+||9nung.com/wp-content/uploads/m9/$image,domain=9nung.com
+||cdend.com^$media,domain=9nung.com
 ||cutt.ly^$domain=9nung.com
 ||t.ly^$domain=9nung.com
 ||cutt.cloud^$domain=9nung.com
@@ -216,12 +225,32 @@
 9nung.com##a[href*="miracle55-th.com"]
 9nung.com##a[href*="888paruay.com"]
 
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+9nung.com#%#//scriptlet('prevent-window-open')
+9nung.com#%#//scriptlet('click-element', '#skipBtn')
+
 ! ============================================================
-! เว็บไซต์ / ขอบเขต: abysscdn.com (หน้า root redirect ไป abyss.to)
+! เว็บไซต์ / ขอบเขต: abyssplayer.com, abysscdn.com, abyss.to (ตัวเล่น AbyssPlayer v5 ของ 9.9nung.com ฯลฯ)
+! หมายเหตุ: แก้ Anti-Adblock 2 ชั้นที่ล็อกคุณภาพวิดีโอต่ำสุด (ห้ามซ่อน .vjs-ad/.adsbox และต้องอนุญาต breaks.js + HEAD probe)
 ! ============================================================
+
+! หมวด: ยกเว้นเพื่อผ่านการตรวจจับ AdBlock และปลดล็อกคุณภาพ HD/Full HD
+@@||iamcdn.net/player-v5/plugins/abyssplayer.breaks.js$script,domain=abyssplayer.com|abysscdn.com|abyss.to
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$xmlhttprequest,domain=abyssplayer.com|abysscdn.com|abyss.to
+@@||abyssplayer.com^$generichide
+@@||abysscdn.com^$generichide
+@@||abyss.to^$generichide
 
 ! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
 abysscdn.com###overlay
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา (บล็อก VAST โดยไม่กระตุ้น Anti-Adblock)
+||abyssplayer.com/proxy/vast
+||abysscdn.com/proxy/vast
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+abyssplayer.com,abysscdn.com,abyss.to#%#//scriptlet('prevent-popunder')
+abyssplayer.com,abysscdn.com,abyss.to#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: aimhaven.com (บล็อก Malvertising popunder ปลอม Dropbox และแบนเนอร์ข้าง)
