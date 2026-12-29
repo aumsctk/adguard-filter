@@ -1,5 +1,5 @@
 ! กฎบล็อกโฆษณารวม / AdGuard User Rules (ฉบับตรวจในเบราว์เซอร์จริงครบทุกเว็บแล้ว)
-! อัปเดตล่าสุด: 2026-12-29 (อัปเดต www.037-hdmovies.com + ลบเว็บที่ปิดตัวถาวร 5 เว็บ และกู้คืน v8-moviehd.com)
+! อัปเดตล่าสุด: 2026-12-29 (อัปเดต fairyanime.net + streaming.tonytonychopper.com v3.1, www.037-hdmovies.com + ลบเว็บปิดตัว 5 เว็บ และกู้คืน v8-moviehd.com)
 ! หมายเหตุ: สำหรับ AdGuard Browser Extension บน Chrome/Edge (MV3) ต้องเปิดสิทธิ์ User Scripts / Developer Mode เพื่อให้กฎ #%#//scriptlet(...) ทำงาน
 ! i-LOADZONE: ซ่อนเฉพาะ .ilz-ads-popup__frame; อย่าซ่อน .ilz-ads-popup ทั้งหมด เพราะมีปุ่มดาวน์โหลดจริง
 ! rongyok.com: ห้ามซ่อน .content-banner / .promotional-content / .marketing-widget เพราะเป็นตัวล่อตรวจจับ AdBlock (#client-environment-warning)
@@ -584,6 +584,7 @@ dunung24.com,dunung24.vip#%#//scriptlet('trusted-replace-node-text', 'script', '
 fairyanime.net##[id^="floating-banner-container"]
 fairyanime.net###catfish-master-container
 streaming.tonytonychopper.com##.overlay
+streaming.tonytonychopper.com##[id^="overlay-"]
 
 ! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
 ||ibit.ly^$domain=fairyanime.net|streaming.tonytonychopper.com
@@ -598,12 +599,15 @@ streaming.tonytonychopper.com##.overlay
 ||fairyanime.net/assets/css/banner.css$stylesheet
 ||premiumvertising.com^$domain=fairyanime.net
 ||adsco.re^$domain=fairyanime.net
-||cdend.com/c2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1l/ufazeed.mp4$domain=streaming.tonytonychopper.com
+||162.252.214.4^$domain=fairyanime.net
+||cdend.com/c2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1l/$domain=streaming.tonytonychopper.com
+||cdend.com^$media,domain=streaming.tonytonychopper.com
 
 ! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
 fairyanime.net###kosana-content
 fairyanime.net##.kosana-banner
 fairyanime.net##a:has(> img.kosana-banner)
+fairyanime.net##.col-lg-12.col-lg-6.text-center:has(> a > img.kosana-banner)
 fairyanime.net##.adsbygoogle
 fairyanime.net##.ad-container
 fairyanime.net##.ad-banner
@@ -612,10 +616,12 @@ fairyanime.net##[id^="google_ads_iframe"]
 fairyanime.net##iframe[src*="doubleclick.net"]
 fairyanime.net##iframe[src*="googlesyndication.com"]
 streaming.tonytonychopper.com##.skip-btn
+streaming.tonytonychopper.com##.pl-ad-badge
+streaming.tonytonychopper.com##[id^="ad-badge-"]
 
 ! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
-fairyanime.net#%#//scriptlet('prevent-window-open')
-streaming.tonytonychopper.com#%#//scriptlet('trusted-click-element', '#skip-0[onclick], #skip-1[onclick]', '', '', '', '120')
+fairyanime.net,streaming.tonytonychopper.com#%#//scriptlet('prevent-window-open')
+streaming.tonytonychopper.com#%#//scriptlet('trusted-click-element', '#skip-0.is-ready, #skip-1.is-ready')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: fwip-tv.com
