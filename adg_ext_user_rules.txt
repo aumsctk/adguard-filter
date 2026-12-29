@@ -1,5 +1,5 @@
 ! กฎบล็อกโฆษณารวม / AdGuard User Rules (ฉบับตรวจในเบราว์เซอร์จริงครบทุกเว็บแล้ว)
-! อัปเดตล่าสุด: 2026-12-16 (ยืนยันปลายทาง, DOM, และ Network ในเบราว์เซอร์จริงทุกเว็บที่เข้าถึงได้)
+! อัปเดตล่าสุด: 2026-12-29 (อัปเดตโดเมนใหม่ www.037-hdmovies.com + บล็อก c037-m.php / ?c037_m= / placements.js และยืนยันตัวเล่น playlist.streamhls1688.com)
 ! หมายเหตุ: สำหรับ AdGuard Browser Extension บน Chrome/Edge (MV3) ต้องเปิดสิทธิ์ User Scripts / Developer Mode เพื่อให้กฎ #%#//scriptlet(...) ทำงาน
 ! i-LOADZONE: ซ่อนเฉพาะ .ilz-ads-popup__frame; อย่าซ่อน .ilz-ads-popup ทั้งหมด เพราะมีปุ่มดาวน์โหลดจริง
 ! rongyok.com: ห้ามซ่อน .content-banner / .promotional-content / .marketing-widget เพราะเป็นตัวล่อตรวจจับ AdBlock (#client-environment-warning)
@@ -17,7 +17,7 @@
 !
 ! สรุปสถานะโดเมน (ตรวจเบราว์เซอร์จริง 2026-12-16):
 !   [เปลี่ยนโดเมนแล้ว - อัปเดตกฎแล้ว]
-!   037-hdd.com          -> www.037-hddmovies.com (เพิ่มคลาส .c037-* และ /wp-content/uploads/c037m/)
+!   037-hdd.com          -> www.037-hdmovies.com / www.037-hddmovies.com (เพิ่มบล็อก c037-m.php, ?c037_m=, placements.js, คลาส .c037-* และ /wp-content/uploads/c037m/)
 !   123-hda/123-hdc      -> www.123-hdr.com + main.24playerhd.com (เพิ่มกฎบล็อก #ad-overlay บน 24playerhd)
 !   25-hd.com            -> 25-hdd.com (รวมสองชุดกฎที่ซ้ำกัน + เพิ่ม .baner-left/.terminate-banner)
 !   9nung.com            -> 9.9nung.com (เพิ่ม .adsnon-first-paint และโดเมนลิงก์ย่อใหม่)
@@ -72,40 +72,56 @@
 ##a[href*="cutt.ly/UFANICE"]
 
 ! ============================================================
-! เว็บไซต์ / ขอบเขต: 037-hddmovies.com (โดเมนปัจจุบัน), 037hdd.com, 037-hdd.com (เดิม)
+! เว็บไซต์ / ขอบเขต: 037-hdmovies.com (โดเมนปัจจุบัน), 037-hddmovies.com, 037hdd.com, 037-hdd.com (เดิม)
 ! ============================================================
 
 ! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
 ||037-hdd.com/ads/
 ||037-hddmovies.com/ads/
+||037-hdmovies.com/ads/
 ||037-hddmovies.com/wp-content/uploads/c037m/$image
-||cutt.ly^$domain=037-hddmovies.com
-||t.ly^$domain=037-hddmovies.com
-||c301.cc^$domain=037-hddmovies.com
+||037-hdmovies.com/wp-content/uploads/c037m/$image
+||037-hddmovies.com/wp-content/themes/037hddmovie/c037-m.php
+||037-hdmovies.com/wp-content/themes/037hddmovie/c037-m.php
+||037-hddmovies.com/?c037_m=
+||037-hdmovies.com/?c037_m=
+||037-hddmovies.com/wp-content/themes/037hddmovie/assets/placements.js
+||037-hdmovies.com/wp-content/themes/037hddmovie/assets/placements.js
+||cutt.ly^$domain=037-hdmovies.com|037-hddmovies.com
+||t.ly^$domain=037-hdmovies.com|037-hddmovies.com
+||cutty.cc^$domain=037-hdmovies.com|037-hddmovies.com
+||c301.cc^$domain=037-hdmovies.com|037-hddmovies.com
 
 ! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
-037-hdd.com,037hdd.com,037-hddmovies.com###ads-single, #ads-popup, #ads-bottom-player, #ads-sidebar-single-top, #ads-sidebar-single-bottom, #ads-index, #ads-bottom, #ads-sidebar, #ads_fox_bottom, #ads_fix_footer, #banner-left, .adsok
-037-hddmovies.com##.c037-placement
-037-hddmovies.com##section.c037-panel
-037-hddmovies.com##.c037-panel-item
-037-hddmovies.com##[data-c037-panel]
+037-hdd.com,037hdd.com,037-hddmovies.com,037-hdmovies.com###ads-single, #ads-popup, #ads-bottom-player, #ads-sidebar-single-top, #ads-sidebar-single-bottom, #ads-index, #ads-bottom, #ads-sidebar, #ads_fox_bottom, #ads_fix_footer, #banner-left, #banner-right, .adsok
+037-hddmovies.com,037-hdmovies.com##.c037-placement
+037-hddmovies.com,037-hdmovies.com##section.c037-panel
+037-hddmovies.com,037-hdmovies.com##.c037-panel-item
+037-hddmovies.com,037-hdmovies.com##[data-c037-panel]
+037-hddmovies.com,037-hdmovies.com##[data-c037-s]
+037-hddmovies.com,037-hdmovies.com##.floating-ad, .extra-ad
 
 ! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
-037-hddmovies.com##a[href*="cutt.ly/"]
-037-hddmovies.com##a[href*="t.ly/"]
-037-hddmovies.com##a[href*="c301.cc/"]
-037-hddmovies.com##a[href*="citly.me/"]
-037-hddmovies.com##a[href*="tinyurl.com/"]
-037-hddmovies.com##a[href*="888paruay.com"]
-037-hddmovies.com##a[href*="huaylike7.com"]
-037-hddmovies.com##a[href*="df-play.com"]
-037-hddmovies.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
-037-hddmovies.com##a[href*="honghao45.cc"]
-037-hddmovies.com##a[href*="ufazabaff.net"]
-037-hddmovies.com##a[href*="sexygame992.net"]
-037-hddmovies.com##a[href*="redkong89.cc"]
-037-hddmovies.com##a[href*="london45.cc"]
-037-hddmovies.com##a[href*="ufafox88.dev"]
+037-hddmovies.com,037-hdmovies.com##a[href*="cutt.ly/"]
+037-hddmovies.com,037-hdmovies.com##a[href*="t.ly/"]
+037-hddmovies.com,037-hdmovies.com##a[href*="cutty.cc/"]
+037-hddmovies.com,037-hdmovies.com##a[href*="c301.cc/"]
+037-hddmovies.com,037-hdmovies.com##a[href*="citly.me/"]
+037-hddmovies.com,037-hdmovies.com##a[href*="tinyurl.com/"]
+037-hddmovies.com,037-hdmovies.com##a[href*="888paruay.com"]
+037-hddmovies.com,037-hdmovies.com##a[href*="huaylike7.com"]
+037-hddmovies.com,037-hdmovies.com##a[href*="df-play.com"]
+037-hddmovies.com,037-hdmovies.com##a[href*="xn--365-1kl1e3c8a5a9q.fan"]
+037-hddmovies.com,037-hdmovies.com##a[href*="honghao45.cc"]
+037-hddmovies.com,037-hdmovies.com##a[href*="ufazabaff.net"]
+037-hddmovies.com,037-hdmovies.com##a[href*="sexygame992.net"]
+037-hddmovies.com,037-hdmovies.com##a[href*="redkong89.cc"]
+037-hddmovies.com,037-hdmovies.com##a[href*="london45.cc"]
+037-hddmovies.com,037-hdmovies.com##a[href*="ufafox88.dev"]
+037-hddmovies.com,037-hdmovies.com##a[href*="mammoth88.cc"]
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+037-hddmovies.com,037-hdmovies.com#%#//scriptlet('set-constant', 'c037Data', 'emptyObj')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: 123-hdr.com (โดเมนปัจจุบัน), 123-hda.com, 123-hdc.com (เดิม) + ตัวเล่น 24playerhd.com
