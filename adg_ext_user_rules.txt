@@ -1,5 +1,5 @@
 ! กฎบล็อกโฆษณารวม / AdGuard User Rules (ฉบับตรวจในเบราว์เซอร์จริงครบทุกเว็บแล้ว)
-! อัปเดตล่าสุด: 2026-12-29 (อัปเดต fairyanime.net + streaming.tonytonychopper.com v3.1, www.037-hdmovies.com + ลบเว็บปิดตัว 5 เว็บ และกู้คืน v8-moviehd.com)
+! อัปเดตล่าสุด: 2026-12-29 (อัปเดต www.037-hdmovies.com + ลบเว็บปิดตัวถาวร 5 เว็บ + เพิ่ม xn--12c1ezaww.com และตัวเล่น lumierecore.com)
 ! หมายเหตุ: สำหรับ AdGuard Browser Extension บน Chrome/Edge (MV3) ต้องเปิดสิทธิ์ User Scripts / Developer Mode เพื่อให้กฎ #%#//scriptlet(...) ทำงาน
 ! i-LOADZONE: ซ่อนเฉพาะ .ilz-ads-popup__frame; อย่าซ่อน .ilz-ads-popup ทั้งหมด เพราะมีปุ่มดาวน์โหลดจริง
 ! rongyok.com: ห้ามซ่อน .content-banner / .promotional-content / .marketing-widget เพราะเป็นตัวล่อตรวจจับ AdBlock (#client-environment-warning)
@@ -584,7 +584,6 @@ dunung24.com,dunung24.vip#%#//scriptlet('trusted-replace-node-text', 'script', '
 fairyanime.net##[id^="floating-banner-container"]
 fairyanime.net###catfish-master-container
 streaming.tonytonychopper.com##.overlay
-streaming.tonytonychopper.com##[id^="overlay-"]
 
 ! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
 ||ibit.ly^$domain=fairyanime.net|streaming.tonytonychopper.com
@@ -599,15 +598,12 @@ streaming.tonytonychopper.com##[id^="overlay-"]
 ||fairyanime.net/assets/css/banner.css$stylesheet
 ||premiumvertising.com^$domain=fairyanime.net
 ||adsco.re^$domain=fairyanime.net
-||162.252.214.4^$domain=fairyanime.net
-||cdend.com/c2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1l/$domain=streaming.tonytonychopper.com
-||cdend.com^$media,domain=streaming.tonytonychopper.com
+||cdend.com/c2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1lc2FnYW1l/ufazeed.mp4$domain=streaming.tonytonychopper.com
 
 ! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
 fairyanime.net###kosana-content
 fairyanime.net##.kosana-banner
 fairyanime.net##a:has(> img.kosana-banner)
-fairyanime.net##.col-lg-12.col-lg-6.text-center:has(> a > img.kosana-banner)
 fairyanime.net##.adsbygoogle
 fairyanime.net##.ad-container
 fairyanime.net##.ad-banner
@@ -616,12 +612,10 @@ fairyanime.net##[id^="google_ads_iframe"]
 fairyanime.net##iframe[src*="doubleclick.net"]
 fairyanime.net##iframe[src*="googlesyndication.com"]
 streaming.tonytonychopper.com##.skip-btn
-streaming.tonytonychopper.com##.pl-ad-badge
-streaming.tonytonychopper.com##[id^="ad-badge-"]
 
 ! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
-fairyanime.net,streaming.tonytonychopper.com#%#//scriptlet('prevent-window-open')
-streaming.tonytonychopper.com#%#//scriptlet('trusted-click-element', '#skip-0.is-ready, #skip-1.is-ready')
+fairyanime.net#%#//scriptlet('prevent-window-open')
+streaming.tonytonychopper.com#%#//scriptlet('trusted-click-element', '#skip-0[onclick], #skip-1[onclick]', '', '', '', '120')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: fwip-tv.com
@@ -1010,6 +1004,26 @@ liquipedia.net##.dropdown-betting-ad-button
 liquipedia.net##.top-ad-button
 liquipedia.net##div[id^="div-gpt-ad"]
 liquipedia.net##div[id^="rotator-container-"][id$="-ad-container"]
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: lumierecore.com (ตัวเล่นฝัง JWPlayer ของ xn--12c1ezaww.com ฯลฯ — ข้ามวิดีโอโฆษณา pre-roll, โลโก้พนันมุมจอ และป็อปอัป #x9q)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||lumierecore.com/assets/*.gif$image
+||flswa.watermelogic.com^
+||allmp4.pro^
+||srv.greatestglasses.com^
+||cdend.com^
+
+! หมวด: โฆษณาลอย ติดขอบจอ และชั้นซ้อนทับ
+lumierecore.com###x9q, #a4s, #skip_btn, #register_btn, .jw-logo
+
+! หมวด: สคริปต์ควบคุมป็อปอัป การแจ้งเตือน และพฤติกรรมโฆษณา
+lumierecore.com#%#//scriptlet('set-constant', 'PLAYER_PRE_PLAYLIST_ENABLED', 'false')
+lumierecore.com#%#//scriptlet('set-constant', 'PLAYER_PRE_PLAYLIST', 'emptyObj')
+lumierecore.com#%#//scriptlet('set-constant', 'PLAYER_LOGO', 'null')
+lumierecore.com#%#//scriptlet('prevent-window-open')
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: mangablackcat.com (ห้ามบล็อก cdn.mangablackcat.com ทั้งโดเมน เพราะรูปมังงะอยู่ใน /images/uploads/manga/)
@@ -1476,6 +1490,29 @@ vcrdb.net###ad-container
 ! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
 watermarkremover.io##[class^="GoogleAd__AdWrapper"]
 watermarkremover.io##ins.adsbygoogle
+
+! ============================================================
+! เว็บไซต์ / ขอบเขต: xn--12c1ezaww.com (บล็อกแบนเนอร์ dynamic-ads-client, แบนเนอร์ข้างตัวเล่น และโฆษณาลอย)
+! ============================================================
+
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||xn--12c1ezaww.com/wp-content/plugins/dynamic-ads-client/
+||xn--12c1ezaww.com/wp-content/uploads/*160x500*.gif$image
+||storage.adwpress.com^
+||cutt.ly^$domain=xn--12c1ezaww.com
+||t.ly^$domain=xn--12c1ezaww.com
+||rebrand.ly^$domain=xn--12c1ezaww.com
+||cutly.info^$domain=xn--12c1ezaww.com
+
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+xn--12c1ezaww.com##.dac, .dac-ad, .dac-float, [data-dac-slug], [id^="dac-banner_"]
+xn--12c1ezaww.com##.video-player-banners-left, .video-player-banners-right, .video-player-banner
+xn--12c1ezaww.com#$#.video-player-with-banners { display: block !important; grid-template-columns: 1fr !important; }
+
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+xn--12c1ezaww.com##a[rel*="sponsored"]
+xn--12c1ezaww.com##a[href*="cutt.ly/"], a[href*="t.ly/"], a[href*="rebrand.ly/"], a[href*="cutly.info/"]
+xn--12c1ezaww.com##a[href*="888paruay.com"], a[href*="kamo-99s.com"], a[href*="amd365.net"], a[href*="miracle55-th.info"], a[href*="next55.info"], a[href*="we356.online"], a[href*="now777b.biz"], a[href*="otp789.io"], a[href*="pgslot999s.org"]
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: xn--l3c0azab5a2gta.com (สดในเมะ.com)
