@@ -1,5 +1,5 @@
 ! กฎบล็อกโฆษณารวม / AdGuard User Rules (ฉบับตรวจในเบราว์เซอร์จริงครบทุกเว็บแล้ว)
-! อัปเดตล่าสุด: 2026-12-29 (อัปเดตโดเมนใหม่ www.037-hdmovies.com + บล็อก c037-m.php / ?c037_m= / placements.js และยืนยันตัวเล่น playlist.streamhls1688.com)
+! อัปเดตล่าสุด: 2026-12-29 (อัปเดต www.037-hdmovies.com + ลบเว็บที่ปิดตัวถาวร 5 เว็บ และกู้คืน v8-moviehd.com)
 ! หมายเหตุ: สำหรับ AdGuard Browser Extension บน Chrome/Edge (MV3) ต้องเปิดสิทธิ์ User Scripts / Developer Mode เพื่อให้กฎ #%#//scriptlet(...) ทำงาน
 ! i-LOADZONE: ซ่อนเฉพาะ .ilz-ads-popup__frame; อย่าซ่อน .ilz-ads-popup ทั้งหมด เพราะมีปุ่มดาวน์โหลดจริง
 ! rongyok.com: ห้ามซ่อน .content-banner / .promotional-content / .marketing-widget เพราะเป็นตัวล่อตรวจจับ AdBlock (#client-environment-warning)
@@ -35,14 +35,13 @@
 !   i-loadzone.com, blog.i-loadzone.com (Cloudflare Challenge), nanoplayer.zip (Cloudflare 403)
 !   javwow.com, onlysubthai.com (เว็บเนื้อหาผู้ใหญ่ - นโยบายเบราว์เซอร์ไม่อนุญาตให้เข้าเปิด คงกฎเดิมไว้)
 !
-!   [ปิดตัว / จอดขาย / เปลี่ยนระบบ - ย้ายไปหมวดสำรอง]
-!   v8-hdmovie.com, v8hd-movies.com (DNS ไม่พบ; v8hd-movie.club เป็นเครือ fmovie คนละเว็บ ไม่มีแบนเนอร์)
-!   reapertrans.com (หมดเวลาเชื่อมต่อ / www จอดขาย)
-!   reborntrans.com -> dongmanga.com (ระบบ Discuz! X5.0 ใหม่ ไม่มีโฆษณา)
-!   stream1689.com (HTTP 410 Gone)
-!   xn--12cl7cd0bo9gf0s.com (DNS ไม่พบ)
-!   zmdb.net (redirect ไป wenxin.baidu.com)
+!   [ลบออกแล้วเนื่องจากปิดตัวถาวร / เปลี่ยนระบบไร้โฆษณา — ตรวจ 2026-12-29]
+!   reapertrans.com (หมดเวลาเชื่อมต่อ / จอดขาย), reborntrans.com (ย้ายไป dongmanga.com ไม่มีโฆษณา),
+!   stream1689.com (ปิดเซิร์ฟเวอร์ / 410 Gone), xn--12cl7cd0bo9gf0s.com (DNS ไม่พบ), zmdb.net (redirect ไป chat.baidu.com)
+!
+!   [รอตรวจสอบ / กำลังปรับปรุง]
 !   player.marimo.me (กำลังปรับปรุง "under renovation" - คงกฎสำรองไว้)
+!   v8-hdmovie.com / v8hd-movies.com -> กลับมาออนไลน์แล้ว! redirect ไป www.v8-moviehd.com (อัปเดตกฎแล้ว)
 
 ! ============================================================
 ! เว็บไซต์ / ขอบเขต: กฎส่วนกลาง (มีผลทุกเว็บไซต์)
@@ -1521,60 +1520,19 @@ zerogameth.com##a[href*="loveyou89.me"]
 zerogameth.com##footer a[href*="dragon444s.com"], footer a[href*="luca77.me"], footer a[href*="b52club.exposed"], footer a[href*="xoilac"], footer a[href*="cakhiatv"], footer a[href*="cactomain.co"], footer a[href*="dsion.io"], footer a[href*="tructiepbongda"]
 
 ! ============================================================
-! เว็บไซต์ / ขอบเขต: โดเมนเก่า / ไม่ตอบสนอง / ปิดตัว (เก็บสำรองไว้) — ยืนยันในเบราว์เซอร์ 2026-12-16
+! เว็บไซต์ / ขอบเขต: v8-moviehd.com (โดเมนปัจจุบัน), v8-hdmovie.com, v8hd-movies.com (redirect มา v8-moviehd.com)
 ! ============================================================
 
-! v8-hdmovie.com, v8hd-movies.com (DNS ไม่พบแล้ว; v8hd-movie.club เป็นเครือ fmovie คนละเว็บ ไม่มีแบนเนอร์โฆษณา)
-v8-hdmovie.com,v8hd-movies.com###adLeft
-v8-hdmovie.com,v8hd-movies.com###adRight
-v8-hdmovie.com,v8hd-movies.com###adBottom
-||c301.cc^$domain=v8-hdmovie.com|v8hd-movies.com
-||ibit.ly^$domain=v8-hdmovie.com|v8hd-movies.com
-v8-hdmovie.com,v8hd-movies.com##.row-kodsana-container
-v8-hdmovie.com,v8hd-movies.com##.row-kodsana
-v8-hdmovie.com,v8hd-movies.com###ads-all
-v8-hdmovie.com,v8hd-movies.com##a[href*="ibit.ly"]:has(img)
-v8-hdmovie.com,v8hd-movies.com##a[href*="c301.cc"]:has(img)
+! หมวด: บล็อกการโหลดโดเมน สื่อ และทรัพยากรโฆษณา
+||c301.cc^$domain=v8-moviehd.com|v8-hdmovie.com|v8hd-movies.com
+||ibit.ly^$domain=v8-moviehd.com|v8-hdmovie.com|v8hd-movies.com
 
-! reapertrans.com (หมดเวลาเชื่อมต่อ / www กลายเป็นโดเมนรอขาย)
-||ibit.ly^$domain=reapertrans.com
-reapertrans.com##.sort-ban a
-reapertrans.com##div[id^="ads_"]
-reapertrans.com##a[href*="ibit.ly"]
+! หมวด: แบนเนอร์และองค์ประกอบโฆษณาบนหน้าเว็บ
+v8-moviehd.com,v8-hdmovie.com,v8hd-movies.com###adLeft, #adRight, #adBottom, #ads-all
+v8-moviehd.com,v8-hdmovie.com,v8hd-movies.com##.ads_center
+v8-moviehd.com,v8-hdmovie.com,v8hd-movies.com##.row-kodsana-container
+v8-moviehd.com,v8-hdmovie.com,v8hd-movies.com##.row-kodsana
 
-! reborntrans.com (redirect ไป dongmanga.com ระบบ Discuz! X5.0 ใหม่ ไม่มีโฆษณาแล้ว)
-reborntrans.com###wbnn-bottom
-reborntrans.com###wbnn-left
-reborntrans.com###wbnn-right
-reborntrans.com##.manga-eagle-ad-widget-instance
-reborntrans.com##.widget-header-area
-reborntrans.com##.manga-eagle-ad-card
-reborntrans.com##.manga-eagle-ad-widget-ads-1
-reborntrans.com##[id^="manga_eagle_ad_widget-"]
-
-! stream1689.com (ยืนยัน HTTP 410 Gone)
-stream1689.com###adPopup
-stream1689.com###adCloseBtn
-||stream1689.com/v4/js/stream1688/ads-popup.js$script
-||ibit.ly^$domain=stream1689.com
-stream1689.com##a[href*="ibit.ly/vip168sa"]
-stream1689.com#%#//scriptlet('trusted-replace-node-text', 'script', 'atomic({', '"ads": [', '"disabledAds": [')
-
-! xn--12cl7cd0bo9gf0s.com (DNS ไม่พบโดเมน)
-xn--12cl7cd0bo9gf0s.com##.container > .row:has(> .col-12[align="center"] > a[rel="sponsored"])
-xn--12cl7cd0bo9gf0s.com##a[href*="ambmax.pro"]
-xn--12cl7cd0bo9gf0s.com##a[href*="superslot.asia"]
-
-! zmdb.net (ยืนยัน redirect ไป wenxin.baidu.com — เว็บเดิมปิดแล้ว)
-||ibit.ly^$domain=zmdb.net
-||t.ly^$domain=zmdb.net
-||abm96.com^$domain=zmdb.net
-||kamo99.com^$domain=zmdb.net
-||ruayy.com^$domain=zmdb.net
-||xn--365-1kl1e3c8a5a9q.fan^$domain=zmdb.net
-||media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExenRjOW9pMzZmYXg3NWYyaWNhajZwdjI1YjF5aWllNGFrZHN6bDg1NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dcLzmQAOrSW4K90Q2J/giphy.gif$image,domain=zmdb.net
-zmdb.net##.backdrop.svelte-1fmwwco
-zmdb.net##.gate.svelte-7egakv
-zmdb.net##a[href*="aff5.mammoth88.cc/"]
-zmdb.net#%#//scriptlet('prevent-window-open')
-zmdb.net#%#//scriptlet('trusted-replace-node-text', 'script', 'aff5.mammoth88.cc', '"enabled":true,"queue"', '"enabled":false,"queue"')
+! หมวด: ลิงก์สปอนเซอร์และปุ่มโฆษณา
+v8-moviehd.com,v8-hdmovie.com,v8hd-movies.com##a[href*="ibit.ly"]:has(img)
+v8-moviehd.com,v8-hdmovie.com,v8hd-movies.com##a[href*="c301.cc"]:has(img)
